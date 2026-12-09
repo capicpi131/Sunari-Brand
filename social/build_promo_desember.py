@@ -1,5 +1,6 @@
 """Story "Senja Desember" (1080x1920) model desain terang: logo, kata skrip + judul besar, tagline, periode, diskon besar,
 daftar yang menanti, foto kamar di bawah, ajakan reservasi. Diskon sampai 10%, berlaku 5-31 Des 2026.
+Zona aman Story/TikTok: konten dalam .fg (y 150-1600). Ekspor HD: node social/render_promo_desember.js
 Run: python3 social/build_promo_desember.py && node social/render_promo_desember.js -> social/promo-desember/promo-desember.png"""
 import pathlib
 H = pathlib.Path(__file__).parent
@@ -21,15 +22,16 @@ CSS = f"""
 *{{margin:0;padding:0;box-sizing:border-box}}body{{background:#bbb;font-family:Montserrat,sans-serif}}
 .s{{position:relative;overflow:hidden;width:1080px;height:1920px;margin:30px auto;background:{CREAM};color:{DEEP};text-align:center}}
 .wave{{position:absolute;inset:0}}
-.ph{{position:absolute;left:0;right:0;bottom:0;height:740px;background:url({P}) center 40%/cover;filter:brightness(1.08) saturate(1.1)}}
-.fade{{position:absolute;left:0;right:0;bottom:590px;height:150px;background:linear-gradient(180deg,{CREAM},rgba(251,244,236,0))}}
-.dark{{position:absolute;left:0;right:0;bottom:0;height:470px;background:linear-gradient(0deg,rgba(40,22,12,.7),rgba(40,22,12,.4) 55%,rgba(40,22,12,0))}}
+.ph{{position:absolute;left:0;right:0;bottom:0;height:800px;background:url({P}) center 40%/cover;filter:brightness(1.08) saturate(1.1)}}
+.fade{{position:absolute;left:0;right:0;bottom:650px;height:150px;background:linear-gradient(180deg,{CREAM},rgba(251,244,236,0))}}
+.dark{{position:absolute;left:0;right:0;bottom:0;height:700px;background:linear-gradient(0deg,rgba(40,22,12,.72),rgba(40,22,12,.62) 62%,rgba(40,22,12,0))}}
 .abs{{position:absolute;left:0;right:0}}
+.fg{{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:50% 0;transform:translateY(150px) scale(.84)}}
 """
 wave = f'''<svg class="wave" viewBox="0 0 1080 1920" preserveAspectRatio="none"><path d="M-40 260 C 220 140, 360 420, 640 300 S 1000 120, 1140 260 L1140 0 L-40 0Z" fill="#fff" opacity=".7"/><path d="M-40 760 C 200 640, 420 900, 700 760 S 980 600, 1140 700 L1140 1500 L-40 1500Z" fill="#FFE6D8" opacity=".6"/><path d="M-40 420 C 260 560, 520 300, 800 460 S 1040 560, 1140 480" stroke="{GOLD}" stroke-width="2" fill="none" opacity=".45"/></svg>'''
 html = f'''<div class="s" id="promo-desember">{wave}
  <div class="ph"></div><div class="fade"></div><div class="dark"></div>
- <img class="abs" src="{LOGO}" style="left:50%;transform:translateX(-50%);right:auto;top:50px;width:370px" alt="">
+ <div class="fg"><img class="abs" src="{LOGO}" style="left:50%;transform:translateX(-50%);right:auto;top:50px;width:370px" alt="">
  <div class="abs" style="top:236px;font-family:Allura,cursive;font-size:250px;line-height:1;color:{GOLD};z-index:2;transform:rotate(-4deg)">{SCRIPT}</div>
  <div class="abs" style="top:408px;font-weight:800;font-size:150px;line-height:1;letter-spacing:.02em;color:{DRIFT}">{BIG}</div>
  <div class="abs" style="top:600px;font-weight:500;font-size:36px;letter-spacing:.02em">{TAG}</div>
@@ -48,5 +50,5 @@ html = f'''<div class="s" id="promo-desember">{wave}
  <div class="abs" style="bottom:150px;color:{CREAM};text-shadow:0 2px 12px rgba(0,0,0,.6)">
    <div style="font-weight:700;font-size:34px">Reservasi langsung via :</div>
    <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:76px;margin-top:6px;letter-spacing:.02em">{CONTACT}</div></div>
- <div class="abs" style="bottom:70px;display:flex;justify-content:center;align-items:center;gap:22px;color:{SAND};font-size:19px;letter-spacing:.26em;font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.6)"><img src="{LOGOC}" style="height:44px" alt=""><span>{HANDLE.upper()}</span></div></div>'''
+ <div class="abs" style="bottom:70px;display:flex;justify-content:center;align-items:center;gap:22px;color:{SAND};font-size:19px;letter-spacing:.26em;font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.6)"><img src="{LOGOC}" style="height:44px" alt=""><span>{HANDLE.upper()}</span></div></div></div>'''
 (H / "promo_desember.html").write_text(f'<!doctype html><html lang="id"><head><meta charset="utf-8">{FONTS}<style>{CSS}</style></head><body>{html}</body></html>')
