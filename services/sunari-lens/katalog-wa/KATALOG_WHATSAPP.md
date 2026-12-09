@@ -5,6 +5,7 @@
 - `png/`: kualitas penuh (lossless)
 - `jpg/`: kualitas tinggi, lebih ringan untuk diunggah
 - `Sunari_Lens_Katalog_WhatsApp.pdf`: semua slide dalam 1 file (untuk dikirim sebagai dokumen)
+- `Sunari_Lens_Katalog_WhatsApp_PNG.zip`: 10 PNG + teks item katalog (.txt) dalam 1 file ZIP (dibuat oleh `render.js`, tidak disimpan di git)
 
 Buat ulang: `python3 services/sunari-lens/katalog-wa/build_katalog.py && node services/sunari-lens/katalog-wa/render.js`
 

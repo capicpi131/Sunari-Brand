@@ -1,4 +1,4 @@
-// Render katalog WhatsApp Sunari Lens: 10 slide 1080x1080 (PNG + JPG 4:4:4) + 1 PDF berisi semua slide.
+// Render katalog WhatsApp Sunari Lens: 10 slide 1080x1080 (PNG + JPG 4:4:4) + 1 PDF berisi semua slide + ZIP berisi semua PNG.
 // Pakai: python3 services/sunari-lens/katalog-wa/build_katalog.py && node services/sunari-lens/katalog-wa/render.js
 const { chromium } = require('playwright'); const path = require('path'); const fs = require('fs'); const { execFileSync } = require('child_process');
 const NAMES = ['01-sampul', '02-pilihan-paket', '03-foto-senja', '04-halfday-lens', '05-fullday-lens', '06-yang-anda-dapatkan', '07-lokasi-foto', '08-jam-terbaik', '09-inspirasi-foto', '10-cara-booking'];
@@ -22,4 +22,13 @@ const out = (...n) => path.join(__dirname, ...n);
   await q.waitForLoadState('networkidle');
   await q.pdf({ path: out('Sunari_Lens_Katalog_WhatsApp.pdf'), width: '1080px', height: '1080px', printBackground: true });
   await b.close(); console.log(slides.length, 'slide');
+  // ZIP: 10 PNG (urut) + teks item katalog (.txt) dalam satu folder
+  execFileSync('python3', ['-c', `
+import zipfile, pathlib
+d = pathlib.Path(r"${__dirname}"); root = "Sunari_Lens_Katalog_WhatsApp/"
+with zipfile.ZipFile(d / "Sunari_Lens_Katalog_WhatsApp_PNG.zip", "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+    for f in sorted((d / "png").glob("*.png")): z.write(f, root + f.name)
+    z.writestr(root + "Teks_Item_Katalog_WhatsApp.txt", (d / "KATALOG_WHATSAPP.md").read_text())
+`]);
+  console.log('zip ok');
 })();
