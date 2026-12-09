@@ -132,7 +132,8 @@ pk = [("Foto Senja", "Pukul 17.00 – 18.30 (±1,5 jam)", 150000, False), ("Suna
 l1 = header("SunaRi Beach Resort Selayar · Sunari Lens", 'Paket Jasa <span class="it">Fotografi</span>',
             "Portrait, keluarga, wisuda, produk, hingga momen spesial. Semua sesi foto berlokasi di SunaRi",
             '<span class="chip"><b>●</b> 1 fotografer profesional</span><span class="chip"><b>●</b> Foto &amp; video diedit</span>')
-l1 += '<h2><span class="n">01</span>Pilih <span class="it">paket Anda</span></h2><div class="sub">Tiga pilihan durasi sesi, dari senja singkat hingga seharian penuh.</div>'
+l1 = l1.replace("logo-sunari-color.png", "logo-sunari-cream.png") + '<div class="panel">'
+l1 += '<h2 style="margin-top:0"><span class="n">01</span>Pilih <span class="it">paket Anda</span></h2><div class="sub">Tiga pilihan durasi sesi, dari senja singkat hingga seharian penuh.</div>'
 l1 += '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">' + "".join(
     f'<div class="card price"><div class="caps" style="font-size:8.5px">{"★ Paling diminati" if star else "Paket"}</div><h4 style="margin:6px 0 2px">{n}</h4>'
     f'<div style="font-size:10.5px;min-height:28px">{t}</div><div class="v" style="{"color:#A84A24;" if star else ""}font-size:20px;margin-top:8px">{rp(v)}</div></div>' for n, t, v, star in pk) + "</div>"
@@ -142,10 +143,24 @@ l1 += '<div class="cols" style="margin-top:6px"><div><h2><span class="n">02</spa
     "<b>DP 50%</b> untuk mengunci tanggal", "<b>Pelunasan</b> paling lambat H-1", "<b>Hasil foto</b> dikirim maksimal 7 hari kerja", "<b>Lokasi:</b> semua sesi berlokasi di SunaRi"]) + '</div></div>'
 l1 += '<h2><span class="n">04</span>Cocok <span class="it">untuk</span></h2><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">' + "".join(
     f'<div class="card price" style="padding:12px 6px"><h4 style="font-size:14px">{k}</h4></div>' for k in ["Portrait", "Keluarga", "Wisuda", "Produk", "Momen spesial"]) + "</div>"
-l1 += '<div class="card" style="margin-top:22px;text-align:center"><h4>Booking <span class="it">via WhatsApp</span></h4><p style="font-size:15px;font-weight:600">0821-8903-3044</p><p>Sunari Lens: abadikan momenmu.</p></div>'
+l1 += '<div class="card" style="margin-top:22px;text-align:center"><h4>Booking <span class="it">via WhatsApp</span></h4><p style="font-size:15px;font-weight:600">0821-8903-3044</p><p>Sunari Lens: abadikan momenmu.</p></div></div>'
 DOCS["06_Paket_Foto_Sunari_Lens"] = [l1]
 
+LENS_CSS = """
+.lens{background:linear-gradient(180deg,rgba(40,14,12,.35) 0%,rgba(40,14,12,.05) 30%,rgba(30,12,10,.15) 70%,rgba(20,8,6,.7) 100%),url(../assets/photos/senja/27-tamu-dan-pohon-kelapa.jpg) center/cover;padding-top:36px;color:#45301F}
+.lens .frame,.lens .frame2{box-shadow:inset 0 0 0 1px rgba(255,236,220,.45)}
+.lens .hd,.lens .hd .caps,.lens .hd h1,.lens .hd p{color:#FFF6EE;text-shadow:0 1px 3px rgba(40,12,8,.55),0 0 14px rgba(40,12,8,.35)}
+.lens .hd img{width:170px;filter:drop-shadow(0 1px 4px rgba(40,12,8,.6))}
+.lens .hd h1 .it{background:none;color:#FDB15D;filter:none;text-shadow:0 1px 3px rgba(40,12,8,.55)}
+.lens .rule i{border-top-color:rgba(255,236,220,.7);border-bottom:0}
+.lens .chip{background:rgba(251,244,236,.88);color:#45301F;text-shadow:none;box-shadow:0 2px 8px rgba(40,12,8,.3)}
+.lens .panel{margin-top:22px;background:rgba(251,244,236,.86);backdrop-filter:blur(3px);border-radius:6px;padding:20px 24px 18px;box-shadow:0 8px 30px rgba(40,12,8,.35)}
+.lens .panel h2{margin:18px 0 8px}
+.lens .card{background:rgba(255,255,255,.35)}
+.lens .ft::before{border-top-color:rgba(255,236,220,.6);border-bottom:0}
+.lens .ft,.lens .ft .caps,.lens .ft .r,.lens .ft .wa,.lens .ft .wa span{color:#FFF6EE;text-shadow:0 1px 3px rgba(20,8,6,.7)}
+"""
 for key, pages in DOCS.items():
-    html = "".join(page(p, i + 1, len(pages), "compact" if key.startswith("05") else "") for i, p in enumerate(pages))
-    (H / f"{key}.html").write_text(f'<!doctype html><html lang="id"><head><meta charset="utf-8">{FONTS}<style>{CSS}</style></head><body>{html}</body></html>')
+    html = "".join(page(p, i + 1, len(pages), "compact" if key.startswith("05") else ("lens" if key.startswith("06") else "")) for i, p in enumerate(pages))
+    (H / f"{key}.html").write_text(f'<!doctype html><html lang="id"><head><meta charset="utf-8">{FONTS}<style>{CSS + (LENS_CSS if key.startswith("06") else "")}</style></head><body>{html}</body></html>')
 print(len(DOCS), "dokumen (ID)")
