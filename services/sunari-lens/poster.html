@@ -2,10 +2,10 @@
 <html lang="id"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Poster Sunari Lens 1080x1620 (2:3). Palet SunaRi: Golden Hour #FDB15D, Coral Glow #FF8A5C, Sunset Pink #F7A7A1, Shell Cream #FBF4EC, Driftwood #A67C64 */
+/* Poster Sunari Lens 1080x1920 (9:16). Palet SunaRi: Golden Hour #FDB15D, Coral Glow #FF8A5C, Sunset Pink #F7A7A1, Shell Cream #FBF4EC, Driftwood #A67C64 */
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#111}
-.poster{width:1080px;height:1620px;position:relative;overflow:hidden;font-family:Montserrat,sans-serif;color:#FBF4EC;
+.poster{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Montserrat,sans-serif;color:#FBF4EC;
   background:radial-gradient(ellipse 80% 40% at 75% 12%,rgba(255,138,92,.16),transparent 70%),radial-gradient(ellipse 70% 30% at 20% 62%,rgba(166,124,100,.14),transparent 70%),linear-gradient(180deg,#1E1511 0%,#17100D 45%,#140E0B 100%)}
 .grain{position:absolute;inset:0;opacity:.55;pointer-events:none;z-index:9}
 .gold{background:linear-gradient(180deg,#FFD39A 0%,#FDB15D 45%,#FF8A5C 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -50,21 +50,32 @@ body{background:#111}
 .strip .ph div{position:absolute;inset:0 -40px;transform:skewX(7deg);background-size:cover;background-position:center}
 .strip .ph:first-child{margin-left:-30px}
 .strip .ph:first-child span{left:112px;bottom:22px}
-.strip .ph span{position:absolute;left:28px;bottom:12px;transform:skewX(7deg);font-size:12.5px;font-weight:700;letter-spacing:.22em;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.strip .ph span{position:absolute;left:28px;bottom:12px;transform:skewX(7deg);font-size:12.5px;font-weight:700;letter-spacing:.22em;text-shadow:0 1px 4px rgba(0,0,0,.9)}
+.strip .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(12,7,5,.82) 100%)}
+.strip .ph span{z-index:2}
+.strip .ph span em{display:block;font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:15px;letter-spacing:.02em;color:#FDB15D;margin-top:1px}
 
 /* ---------- occasions ---------- */
-.ttl{position:absolute;left:0;right:0;top:922px;text-align:center}
+.ttl{position:absolute;left:0;right:0;top:896px;text-align:center}
 .ttl .t1{font-size:30px;font-weight:700;letter-spacing:.08em;display:flex;align-items:center;justify-content:center;gap:22px}
 .ttl .t1 i{display:block;width:70px;height:2px;background:#FDB15D}
 .ttl .t2{font-family:'Playfair Display',serif;font-style:italic;font-size:30px;color:#F7D9C4;margin-top:2px}
-.icons{position:absolute;left:60px;right:60px;top:1026px;display:flex}
+.icons{position:absolute;left:60px;right:60px;top:990px;display:flex}
 .icons>div{flex:1;text-align:center;border-left:1px solid rgba(166,124,100,.55)}
 .icons>div:first-child{border-left:0}
 .icons svg{width:66px;height:66px;display:block;margin:0 auto 10px}
 .icons span{font-size:14.5px;font-weight:600;letter-spacing:.12em}
 
+/* ---------- lokasi ---------- */
+.ttl2{position:absolute;left:0;right:0;top:1108px;display:flex;align-items:center;justify-content:center;gap:18px;font-size:22px;font-weight:700;letter-spacing:.12em}
+.ttl2 i{display:block;width:60px;height:2px;background:#FDB15D}
+.ttl2 em{font-family:'Playfair Display',serif;font-weight:400;font-size:24px;letter-spacing:0;color:#F7D9C4;text-transform:none}
+.spots{position:absolute;left:44px;right:44px;top:1160px;display:grid;grid-template-columns:repeat(8,1fr);gap:6px;text-align:center}
+.spots .o{width:90px;height:90px;margin:0 auto;border-radius:50%;background-size:cover;background-position:center;box-shadow:0 0 0 2px #FDB15D,0 0 0 5px #17100D,0 0 0 6px rgba(253,177,93,.35),0 8px 18px rgba(0,0,0,.5)}
+.spots span{display:block;margin-top:12px;font-size:11.5px;font-weight:600;letter-spacing:.08em;line-height:1.35;text-transform:uppercase}
+
 /* ---------- packages ---------- */
-.pk{position:absolute;left:60px;right:60px;top:1160px;display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:14px;align-items:end}
+.pk{position:absolute;left:50px;right:50px;top:1316px;display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:14px;align-items:stretch}
 .pk>div{border:1.5px solid rgba(253,177,93,.55);border-radius:6px;padding:14px 10px 12px;text-align:center;background:rgba(20,14,11,.72);backdrop-filter:blur(3px)}
 .pk .n{font-family:'Playfair Display',serif;font-size:24px;font-weight:500}
 .pk .t{font-size:12.5px;color:#D9C2B0;margin-top:2px;letter-spacing:.03em}
@@ -73,21 +84,32 @@ body{background:#111}
 .pk .best .t{color:#4A2E20}
 .pk .best .tag{font-size:11px;font-weight:700;letter-spacing:.24em;margin-bottom:4px}
 .pk .best .p{color:#2A1B13}
-.incl{position:absolute;left:60px;right:60px;top:1312px;text-align:center;font-size:13.5px;color:#D9C2B0;letter-spacing:.04em;line-height:1.6}
+.pk .rk{margin-top:8px;padding-top:8px;border-top:1px solid rgba(253,177,93,.35);text-align:left}
+.pk .best .rk{border-top-color:rgba(42,27,19,.3)}
+.pk .rk .h{font-size:10px;font-weight:700;letter-spacing:.22em;color:#FDB15D;margin-bottom:4px;text-align:center}
+.pk .best .rk .h{color:#5A3E31}
+.pk ul{list-style:none;font-size:13px;line-height:1.35;padding-left:6px}
+.pk li{position:relative;padding:2px 0 2px 15px}
+.pk li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;background:#FDB15D}
+.pk .best li::before{background:#5A3E31}
+.pk .sp{font-family:'Playfair Display',serif;font-style:italic;font-size:13.5px;margin-top:6px;color:#F7D9C4;text-align:center;line-height:1.35}
+.pk .best .sp{color:#4A2E20}
+.pk .top{min-height:16px}
+.incl{position:absolute;left:60px;right:60px;top:1604px;text-align:center;font-size:13.5px;color:#D9C2B0;letter-spacing:.04em;line-height:1.6}
 .incl b{color:#FDB15D;font-weight:600}
 
 /* ---------- bottom ---------- */
 .shot{position:absolute;right:0;bottom:0;width:400px;height:262px;background:url(../../assets/photos/senja/27-tamu-dan-pohon-kelapa.jpg) 0 100%/400px auto;
   -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 40%),linear-gradient(180deg,transparent 0%,#000 38%);-webkit-mask-composite:source-in;mask-composite:intersect}
-.brush{position:absolute;left:30px;top:1380px;width:720px;height:112px}
+.brush{position:absolute;left:30px;top:1658px;width:720px;height:112px}
 .brush .bt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#2A1B13;padding-right:30px}
 .brush .bt .x{font-size:19px;font-weight:700;letter-spacing:.08em}
 .brush .bt .y{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:34px;line-height:1.05}
-.call{position:absolute;left:64px;top:1500px;display:flex;align-items:center;gap:20px}
+.call{position:absolute;left:64px;top:1776px;display:flex;align-items:center;gap:20px}
 .call .ic{width:84px;height:84px;border-radius:50%;border:3px solid #FDB15D;display:flex;align-items:center;justify-content:center}
 .call .l1{font-size:17px;font-weight:600;letter-spacing:.14em}
 .call .num{font-size:58px;font-weight:800;line-height:1;margin-top:4px}
-.loc{position:absolute;left:64px;top:1592px;font-size:13.5px;font-weight:600;letter-spacing:.16em;display:flex;align-items:center;gap:8px}
+.loc{position:absolute;left:64px;top:1876px;font-size:13.5px;font-weight:600;letter-spacing:.16em;display:flex;align-items:center;gap:8px}
 </style></head>
 <body>
 <div class="poster" id="poster">
@@ -111,10 +133,10 @@ body{background:#111}
 
   <!-- strip -->
   <div class="strip">
-    <div class="ph"><div style="background-image:url(../../assets/photos/aktivitas/07-ayunan-gaun-merah-tengah.jpg);background-position:50% 30%"></div><span>PORTRAIT</span></div>
-    <div class="ph"><div style="background-image:url(../../assets/photos/senja/50-meja-dua-gelas-bawah-daun-1752.jpg);background-position:50% 55%"></div><span>PRODUK</span></div>
-    <div class="ph"><div style="background-image:url(../../assets/photos/senja/34-pasangan-selfie-bawah-daun.jpg);background-position:50% 62%"></div><span>PASANGAN</span></div>
-    <div class="ph"><div style="background-image:url(../../assets/photos/senja/49-tamu-angkat-tangan-1756.jpg);background-position:50% 58%"></div><span>MOMEN SPESIAL</span></div>
+    <div class="ph"><div style="background-image:url(../../assets/photos/aktivitas/07-ayunan-gaun-merah-tengah.jpg);background-position:50% 30%"></div><span>PORTRAIT<em>di Ayunan Raksasa</em></span></div>
+    <div class="ph"><div style="background-image:url(../../assets/photos/senja/50-meja-dua-gelas-bawah-daun-1752.jpg);background-position:50% 55%"></div><span>PRODUK<em>di Meja Tepi Pantai</em></span></div>
+    <div class="ph"><div style="background-image:url(../../assets/photos/senja/34-pasangan-selfie-bawah-daun.jpg);background-position:50% 62%"></div><span>PASANGAN<em>di Bawah Pohon Ketapang</em></span></div>
+    <div class="ph"><div style="background-image:url(../../assets/photos/senja/49-tamu-angkat-tangan-1756.jpg);background-position:50% 58%"></div><span>MOMEN SPESIAL<em>di Bibir Pantai</em></span></div>
   </div>
 
   <!-- occasions -->
@@ -127,13 +149,17 @@ body{background:#111}
     <div><svg viewBox="0 0 64 64" fill="none" stroke="#FDB15D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 54S8 41 8 25c0-7 5-12 11-12 5 0 9 3 11 7 2-4 6-7 11-7 6 0 11 5 11 12 0 16-22 29-22 29z"/><path d="M52 4v8M48 8h8M58 18v5M55.5 20.5h5"/></svg><span>MOMEN SPESIAL</span></div>
   </div>
 
+  <!-- lokasi foto -->
+  <div class="ttl2"><i></i><span>LOKASI FOTO <em>di SunaRi</em></span><i></i></div>
+  <div class="spots"><div><div class="o" style="background-image:url(../../assets/photos/senja/35-matahari-cakrawala-1751.jpg);background-position:50% 55%"></div><span>Bibir<br>Pantai</span></div><div><div class="o" style="background-image:url(../../assets/photos/aktivitas/05-ayunan-raksasa-senja.jpg);background-position:50% 50%"></div><span>Ayunan<br>Raksasa</span></div><div><div class="o" style="background-image:url(../../assets/photos/senja/42-teras-bingkai-daun-1744.jpg);background-position:50% 45%"></div><span>Teras VIP<br>Standard</span></div><div><div class="o" style="background-image:url(../../assets/photos/senja/51-kayak-double-jalur-cahaya-1751.jpg);background-position:50% 55%"></div><span>Di Atas<br>Kayak*</span></div><div><div class="o" style="background-image:url(../../assets/photos/senja/23-pohon-meranggas-senja.jpg);background-position:50% 50%"></div><span>Pohon Tepi<br>Pantai</span></div><div><div class="o" style="background-image:url(../../assets/photos/senja/32-payung-lampu-senja-1751.jpg);background-position:50% 50%"></div><span>Payung &amp;<br>Lampu</span></div><div><div class="o" style="background-image:url(../../assets/photos/taman/05-meja-taman-view-laut-gazebo.jpg);background-position:50% 50%"></div><span>Taman &amp;<br>Gazebo</span></div><div><div class="o" style="background-image:url(../../assets/photos/resto/04-resto-malam-pohon-kelapa.jpg);background-position:50% 55%"></div><span>Bajoy<br>Beach Resto</span></div></div>
+
   <!-- packages -->
   <div class="pk">
-    <div><div class="n">Foto Senja</div><div class="t">17.00 – 18.30 (±1,5 jam)</div><div class="p gold">Rp150.000</div></div>
-    <div class="best"><div class="tag">★ PALING DIMINATI</div><div class="n">Sunari Halfday Lens</div><div class="t">Setengah hari</div><div class="p">Rp500.000</div></div>
-    <div><div class="n">Sunari Fullday Lens</div><div class="t">Seharian penuh</div><div class="p gold">Rp900.000</div></div>
+    <div><div class="top"></div><div class="n">Foto Senja</div><div class="t">17.00 – 18.30 (±1,5 jam)</div><div class="p gold">Rp150.000</div><div class="rk"><div class="h">COCOK UNTUK</div><ul><li>Lamaran di bibir pantai</li><li>Anniversary &amp; honeymoon</li><li>Portrait siluet senja</li></ul><div class="sp">Spot: bibir pantai, ayunan raksasa</div></div></div>
+    <div class="best"><div class="top"><div class="tag">★ PALING DIMINATI</div></div><div class="n">Sunari Halfday Lens</div><div class="t">Setengah hari</div><div class="p">Rp500.000</div><div class="rk"><div class="h">COCOK UNTUK</div><ul><li>Prewedding &amp; engagement</li><li>Foto wisuda</li><li>Ulang tahun &amp; foto keluarga</li><li>Katalog produk UMKM</li></ul><div class="sp">Spot: taman, teras VIP Standard, bibir pantai</div></div></div>
+    <div><div class="top"></div><div class="n">Sunari Fullday Lens</div><div class="t">Seharian penuh</div><div class="p gold">Rp900.000</div><div class="rk"><div class="h">COCOK UNTUK</div><ul><li>Liburan keluarga pagi hingga senja</li><li>Reuni &amp; liburan rombongan</li><li>Konten brand, produk + video</li></ul><div class="sp">Spot: semua spot, dari taman sampai senja</div></div></div>
   </div>
-  <div class="incl"><b>Semua paket:</b> 1 fotografer profesional · DSLR 35mm, 50mm, 70–300mm &amp; 18–105mm · file mentah · edit foto + video<br>DP 50% kunci tanggal · pelunasan H-1 · hasil maks. 7 hari kerja</div>
+  <div class="incl"><b>Semua paket:</b> 1 fotografer profesional · DSLR 35mm, 50mm, 70–300mm &amp; 18–105mm · file mentah · edit foto + video<br>DP 50% kunci tanggal · pelunasan H-1 · hasil maks. 7 hari kerja · *sewa kayak terpisah</div>
 
   <!-- bottom -->
   <div class="shot"></div>
