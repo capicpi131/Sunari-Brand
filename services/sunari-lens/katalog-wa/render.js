@@ -29,6 +29,7 @@ d = pathlib.Path(r"${__dirname}"); root = "Sunari_Lens_Katalog_WhatsApp/"
 with zipfile.ZipFile(d / "Sunari_Lens_Katalog_WhatsApp_PNG.zip", "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
     for f in sorted((d / "png").glob("*.png")): z.write(f, root + f.name)
     z.writestr(root + "Teks_Item_Katalog_WhatsApp.txt", (d / "KATALOG_WHATSAPP.md").read_text())
+    z.write(d / "DESKRIPSI_SLIDE.txt", root + "Deskripsi_10_Slide.txt")
 `]);
   console.log('zip ok');
 })();
