@@ -12,7 +12,10 @@
   "items": [
     {
       "nama": "Family Superior Bungalow",
-      "ket": "1 unit · termasuk 1 extra bed & sarapan 10 orang · Rp 2.100.000 × 2 malam",
+      "ket": [
+        "1 unit · Rp 2.100.000 × 2 malam",
+        "Termasuk 1 extra bed & sarapan 10 orang"
+      ],
       "harga": 2100000,
       "qty": 2
     }
