@@ -8,7 +8,7 @@ SCRIPT = "Senja"; BIG = "DESEMBER"; TAG = "Tutup tahun dengan senja yang hangat"
 BOOKING = "1 &ndash; 15 Desember 2026"; STAY = "5 &ndash; 31 Desember 2026"; MINSTAY = "2 malam"
 NOW_T = "Segera Booking"
 NOW = "Sebelum tahun berganti, beri diri Anda jeda: dua malam, satu senja, satu cerita."
-PCT = "10%"; CODE = "AKHIRTAHUN"
+PCT = "10%"; CODE = "SENJASUNARI"
 INC_T = "Yang Menanti Anda di SunaRi"
 INC = ["Bungalow kayu tepi Pantai Sunari &nbsp;|&nbsp; Sarapan &nbsp;|&nbsp; Wi-Fi", "Ayunan raksasa gratis &nbsp;|&nbsp; Senja Selayar setiap sore"]
 TNC = "*Syarat &amp; ketentuan berlaku"
