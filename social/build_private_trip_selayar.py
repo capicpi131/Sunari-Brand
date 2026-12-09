@@ -37,7 +37,7 @@ CSS = """*{margin:0;padding:0;box-sizing:border-box}body{background:#bbb}
 .ul span::before{content:"✓  ";font-weight:700}
 """
 INC = ["Perahu", "Tiket wisata", "Air mineral", "Makan siang", "Alat snorkeling", "Life jacket", "Paddle board"]
-DOC = ["Drone DJI Air 3S", "Sony A6400 + 17–70mm f/2.8", "Canon M50 + tele 70–200mm f/2.8", "Underwater Insta360 Ace Pro II"]
+DOC = ["Drone", "Kamera DSLR", "Underwater dokumentasi"]
 EXC = ["Penginapan", "Cemilan", "Obat pribadi"]
 html = f'''<div class="s" id="story"><img src="{BG}" style="position:absolute;top:0;left:0;width:1080px;height:{PH}px" alt="">
 <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,40,54,.35) 0px,rgba(6,40,54,0) 250px,rgba(6,40,54,0) 600px,rgba(6,40,54,.18) 760px,rgba(6,48,62,.5) 880px,rgba(5,44,58,.85) {PH - 110}px,#04303f {PH - 15}px,#04303f)"></div>
@@ -59,7 +59,7 @@ html = f'''<div class="s" id="story"><img src="{BG}" style="position:absolute;to
  <div style="text-align:left;margin-top:16px;font-size:24px;line-height:1.25"><b>✓ &nbsp;Kendaraan ke Bonetaringang/Turungang</b><div style="font-size:20px;font-style:italic;opacity:.88;margin:3px 0 0 30px">lokasi perahu / meeting point dengan captain</div></div>
  <div class="ul" style="margin-top:12px">{"".join(f"<span>{i}</span>" for i in INC)}</div>
  <div style="border-top:1.5px solid rgba(255,255,255,.35);margin-top:14px;padding-top:12px;text-align:left"><b style="font-size:23px">📹 Dokumentasi</b>
-  <div class="ul" style="grid-template-columns:1fr 1.15fr;font-size:21px;margin-top:8px;row-gap:5px">{"".join(f"<span>{d}</span>" for d in DOC)}</div></div></div>
+  <div class="ul" style="grid-template-columns:1fr 1fr 1fr;font-size:23px;margin-top:8px">{"".join(f"<span>{d}</span>" for d in DOC)}</div></div></div>
 <div class="c" style="top:1696px;font-weight:700;font-size:27px">Balas dengan tanggal trip &amp; jumlah peserta · WA {WA}</div>
 </div>'''
 (H / "private_trip_selayar.html").write_text(f'<!doctype html><html lang="id"><head><meta charset="utf-8">{FONTS}<style>{CSS}</style></head><body>{html}</body></html>')
