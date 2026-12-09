@@ -16,17 +16,17 @@ CONTACT = "WA 0821-8903-3044"; HANDLE = "@sunaribeachresortselayar"
 LOGO = "../assets/logo-sunari-driftwood.png"; LOGOC = "../assets/logo-sunari-cream.png"
 P = "../assets/photos/superior-bungalow/04-kamar-loteng.jpg"
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">'
-CREAM = "#FBF4EC"; DEEP = "#5A3E31"; TERRA = "#8C4A36"; GOLD = "#C9923E"; SAND = "#E6C89B"
+CREAM = "#FFF8F0"; DEEP = "#6B3F2E"; TERRA = "#E8573A"; GOLD = "#F09A22"; SAND = "#FFD9A0"
 CSS = f"""
 *{{margin:0;padding:0;box-sizing:border-box}}body{{background:#bbb;font-family:Montserrat,sans-serif}}
-.s{{position:relative;overflow:hidden;width:1080px;height:1920px;margin:30px auto;background:{CREAM};color:{DEEP};text-align:center}}
+.s{{position:relative;overflow:hidden;width:1080px;height:1920px;margin:30px auto;background:linear-gradient(180deg,#FFFDF9 0%,#FFEBD9 30%,#FFE0CF 55%,{CREAM} 62%);color:{DEEP};text-align:center}}
 .wave{{position:absolute;inset:0}}
-.ph{{position:absolute;left:0;right:0;bottom:0;height:740px;background:url({P}) center 40%/cover}}
+.ph{{position:absolute;left:0;right:0;bottom:0;height:740px;background:url({P}) center 40%/cover;filter:brightness(1.12) saturate(1.3)}}
 .fade{{position:absolute;left:0;right:0;bottom:455px;height:285px;background:linear-gradient(180deg,{CREAM},rgba(251,244,236,0))}}
-.dark{{position:absolute;left:0;right:0;bottom:0;height:720px;background:linear-gradient(0deg,rgba(40,22,12,.94),rgba(40,22,12,.78) 50%,rgba(40,22,12,0))}}
+.dark{{position:absolute;left:0;right:0;bottom:0;height:720px;background:linear-gradient(0deg,rgba(150,52,28,.9),rgba(170,70,34,.68) 50%,rgba(40,22,12,0))}}
 .abs{{position:absolute;left:0;right:0}}
 """
-wave = f'''<svg class="wave" viewBox="0 0 1080 1920" preserveAspectRatio="none"><path d="M-40 260 C 220 140, 360 420, 640 300 S 1000 120, 1140 260 L1140 0 L-40 0Z" fill="#fff" opacity=".7"/><path d="M-40 760 C 200 640, 420 900, 700 760 S 980 600, 1140 700 L1140 1500 L-40 1500Z" fill="#fff" opacity=".55"/><path d="M-40 420 C 260 560, 520 300, 800 460 S 1040 560, 1140 480" stroke="{SAND}" stroke-width="2" fill="none" opacity=".6"/></svg>'''
+wave = f'''<svg class="wave" viewBox="0 0 1080 1920" preserveAspectRatio="none"><path d="M-40 260 C 220 140, 360 420, 640 300 S 1000 120, 1140 260 L1140 0 L-40 0Z" fill="#FFC9B8" opacity=".45"/><path d="M-40 760 C 200 640, 420 900, 700 760 S 980 600, 1140 700 L1140 1500 L-40 1500Z" fill="#FFD9A8" opacity=".5"/><path d="M-40 420 C 260 560, 520 300, 800 460 S 1040 560, 1140 480" stroke="{GOLD}" stroke-width="2" fill="none" opacity=".45"/></svg>'''
 html = f'''<div class="s" id="promo-desember">{wave}
  <div class="ph"></div><div class="fade"></div><div class="dark"></div>
  <img class="abs" src="{LOGO}" style="left:50%;transform:translateX(-50%);right:auto;top:64px;width:290px" alt="">
@@ -43,7 +43,7 @@ html = f'''<div class="s" id="promo-desember">{wave}
  <div class="abs" style="top:1096px;font-size:25px;line-height:1.55;font-weight:500">{INC[0]}<br>{INC[1]}</div>
  <div class="abs" style="top:1198px;font-size:18px;opacity:.8">{TNC}</div>
  <div class="abs" style="top:1425px;padding:0 80px;color:{CREAM};text-shadow:0 2px 14px rgba(0,0,0,.75)">
-   <div style="font-weight:700;font-size:23px;letter-spacing:.38em;text-transform:uppercase;color:{SAND}">{NOW_T}</div>
+   <div style="font-weight:700;font-size:23px;letter-spacing:.38em;text-transform:uppercase;color:#fff">{NOW_T}</div>
    <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:44px;line-height:1.25;margin-top:16px">&ldquo;{NOW}&rdquo;</div></div>
  <div class="abs" style="bottom:150px;color:{CREAM};text-shadow:0 2px 12px rgba(0,0,0,.6)">
    <div style="font-weight:700;font-size:34px">Reservasi langsung via :</div>
