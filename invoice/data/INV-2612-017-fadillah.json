@@ -1,0 +1,22 @@
+{
+  "kategori": "KAMAR",
+  "no": "INV-2612-017",
+  "tanggal": "09.12.2026",
+  "jatuh_tempo": "25.12.2026",
+  "kepada": "Fadillah (10 pax)",
+  "detail_tamu": [
+    "Check-in: Jumat, 25 Des 2026 (14.00)",
+    "Check-out: Minggu, 27 Des 2026 (12.00)",
+    "2 malam · 7 dewasa, 3 anak · waktu WITA"
+  ],
+  "items": [
+    {
+      "nama": "Family Superior Bungalow",
+      "ket": "1 unit · termasuk 1 extra bed & sarapan 10 orang · Rp 2.100.000 × 2 malam",
+      "harga": 2100000,
+      "qty": 2
+    }
+  ],
+  "dp_persen": 50,
+  "penandatangan": "SOFYANDI"
+}
