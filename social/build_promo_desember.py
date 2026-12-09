@@ -5,7 +5,7 @@ import pathlib
 H = pathlib.Path(__file__).parent
 # ---- CONTENT
 SCRIPT = "Senja"; BIG = "DESEMBER"; TAG = "Tutup tahun dengan senja yang hangat"
-VALID = "Berlaku : 5 &ndash; 31 Desember 2026"
+BOOKING = "1 &ndash; 15 Desember 2026"; STAY = "5 &ndash; 31 Desember 2026"
 PCT = "10%"; CODE = "AKHIRTAHUN"
 INC_T = "Yang Menanti Anda di SunaRi"
 INC = ["Bungalow kayu tepi Pantai Sunari &nbsp;|&nbsp; Sarapan &nbsp;|&nbsp; Wi-Fi", "Ayunan raksasa gratis &nbsp;|&nbsp; Senja Selayar setiap sore"]
@@ -30,9 +30,9 @@ html = f'''<div class="s" id="promo-desember">{wave}
  <img class="abs" src="{LOGO}" style="left:50%;transform:translateX(-50%);right:auto;top:64px;width:290px" alt="">
  <div class="abs" style="top:236px;font-family:Allura,cursive;font-size:250px;line-height:1;color:{GOLD};z-index:2;transform:rotate(-4deg)">{SCRIPT}</div>
  <div class="abs" style="top:408px;font-weight:800;font-size:150px;line-height:1;letter-spacing:.02em;color:{TERRA}">{BIG}</div>
- <div class="abs" style="top:610px;font-weight:500;font-size:36px;letter-spacing:.02em">{TAG}</div>
- <div class="abs" style="top:668px;font-weight:500;font-size:25px">{VALID}</div>
- <div class="abs" style="top:722px;display:flex;align-items:center;justify-content:center;gap:26px">
+ <div class="abs" style="top:600px;font-weight:500;font-size:36px;letter-spacing:.02em">{TAG}</div>
+ <div class="abs" style="top:664px;display:flex;justify-content:center;gap:0;font-size:25px"><div style="padding:0 44px;border-right:1px solid {GOLD}"><div style="font-size:17px;font-weight:700;letter-spacing:.24em;color:{GOLD}">PERIODE PEMESANAN</div><div style="font-weight:600;margin-top:4px">{BOOKING}</div></div><div style="padding:0 44px"><div style="font-size:17px;font-weight:700;letter-spacing:.24em;color:{GOLD}">PERIODE MENGINAP</div><div style="font-weight:600;margin-top:4px">{STAY}</div></div></div>
+ <div class="abs" style="top:742px;display:flex;align-items:center;justify-content:center;gap:26px">
    <div style="text-align:right;font-weight:600;font-size:28px;line-height:1.25;text-transform:uppercase;letter-spacing:.06em">Diskon<br>sampai</div>
    <div style="font-weight:700;font-size:230px;line-height:.9;color:{TERRA};letter-spacing:-.02em">{PCT}</div>
    <div style="text-align:left;font-weight:600;font-size:28px;line-height:1.25;color:{DEEP}">untuk tamu<br>reservasi<br>langsung</div></div>

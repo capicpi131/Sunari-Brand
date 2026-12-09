@@ -6,7 +6,7 @@ H = pathlib.Path(__file__).parent
 # ---- CONTENT
 KICK = "Promo Akhir Tahun &middot; Diskon Sampai"
 PCT = "10%"; SUB = "Tutup tahun dengan senja yang hangat"
-VALID = "Berlaku 5 &ndash; 31 Desember 2026"; CODE = "AKHIRTAHUN"; CTA = "BOOK NOW"
+VALID = "Pesan 1&ndash;15 Des &middot; Menginap 5&ndash;31 Des 2026"; CODE = "AKHIRTAHUN"; CTA = "BOOK NOW"
 CONTACT = "WA 0821-8903-3044"; HANDLE = "@sunaribeachresortselayar"
 LOGO = "../assets/logo-sunari-cream.png"; LOGOD = "../assets/logo-sunari-driftwood.png"
 BG = "../assets/photos/senja/60-berdua-bawah-payung-kelapa-1753.jpg"; PH = "../assets/photos/superior-bungalow/02-eksterior-depan.jpg"
