@@ -13,7 +13,7 @@ INC_T = "Yang Menanti Anda di SunaRi"
 INC = ["Bungalow kayu tepi Pantai Sunari &nbsp;|&nbsp; Sarapan &nbsp;|&nbsp; Wi-Fi", "Ayunan raksasa gratis &nbsp;|&nbsp; Senja Selayar setiap sore"]
 TNC = "*Syarat &amp; ketentuan berlaku"
 CONTACT = "WA 0821-8903-3044"; HANDLE = "@sunaribeachresortselayar"
-LOGO = "../assets/logo-sunari-driftwood.png"; LOGOC = "../assets/logo-sunari-cream.png"
+LOGO = "../assets/logo-sunari-color.png"; LOGOC = "../assets/logo-sunari-sunset.png"
 P = "../assets/photos/superior-bungalow/04-kamar-loteng.jpg"
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">'
 CREAM = "#FBF4EC"; DEEP = "#5A3E31"; TERRA = "#8C4A36"; GOLD = "#CF953A"; SAND = "#E6C89B"
@@ -29,7 +29,7 @@ CSS = f"""
 wave = f'''<svg class="wave" viewBox="0 0 1080 1920" preserveAspectRatio="none"><path d="M-40 260 C 220 140, 360 420, 640 300 S 1000 120, 1140 260 L1140 0 L-40 0Z" fill="#fff" opacity=".7"/><path d="M-40 760 C 200 640, 420 900, 700 760 S 980 600, 1140 700 L1140 1500 L-40 1500Z" fill="#fff" opacity=".55"/><path d="M-40 420 C 260 560, 520 300, 800 460 S 1040 560, 1140 480" stroke="{GOLD}" stroke-width="2" fill="none" opacity=".45"/></svg>'''
 html = f'''<div class="s" id="promo-desember">{wave}
  <div class="ph"></div><div class="fade"></div><div class="dark"></div>
- <img class="abs" src="{LOGO}" style="left:50%;transform:translateX(-50%);right:auto;top:64px;width:290px" alt="">
+ <img class="abs" src="{LOGO}" style="left:50%;transform:translateX(-50%);right:auto;top:50px;width:370px" alt="">
  <div class="abs" style="top:236px;font-family:Allura,cursive;font-size:250px;line-height:1;color:{GOLD};z-index:2;transform:rotate(-4deg)">{SCRIPT}</div>
  <div class="abs" style="top:408px;font-weight:800;font-size:150px;line-height:1;letter-spacing:.02em;color:{TERRA}">{BIG}</div>
  <div class="abs" style="top:600px;font-weight:500;font-size:36px;letter-spacing:.02em">{TAG}</div>
