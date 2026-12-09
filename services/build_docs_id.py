@@ -127,6 +127,24 @@ o2 += f'''<div class="cols"><div>
   </div></div>'''
 DOCS["05_Open_Trip_Jelajah_Selayar"] = [o1, o2]
 
+# ------------------------------------------------------------ 6. Sunari Lens (paket foto)
+pk = [("Foto Senja", "Pukul 17.00 – 18.30 (±1,5 jam)", 150000, False), ("Sunari Halfday Lens", "Sesi setengah hari", 500000, True), ("Sunari Fullday Lens", "Sesi seharian penuh", 900000, False)]
+l1 = header("SunaRi Beach Resort Selayar · Sunari Lens", 'Paket Jasa <span class="it">Fotografi</span>',
+            "Portrait, keluarga, wisuda, produk, hingga momen spesial. Semua sesi foto berlokasi di SunaRi",
+            '<span class="chip"><b>●</b> 1 fotografer profesional</span><span class="chip"><b>●</b> Foto &amp; video diedit</span>')
+l1 += '<h2><span class="n">01</span>Pilih <span class="it">paket Anda</span></h2><div class="sub">Tiga pilihan durasi sesi, dari senja singkat hingga seharian penuh.</div>'
+l1 += '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">' + "".join(
+    f'<div class="card price"><div class="caps" style="font-size:8.5px">{"★ Paling diminati" if star else "Paket"}</div><h4 style="margin:6px 0 2px">{n}</h4>'
+    f'<div style="font-size:10.5px;min-height:28px">{t}</div><div class="v" style="{"color:#A84A24;" if star else ""}font-size:20px;margin-top:8px">{rp(v)}</div></div>' for n, t, v, star in pk) + "</div>"
+l1 += '<div class="cols" style="margin-top:6px"><div><h2><span class="n">02</span>Inklusi <span class="it">semua paket</span></h2>' + ul([
+    "1 fotografer profesional", "Kamera DSLR dengan lensa 35mm, 50mm, Tele 70–300mm &amp; 18–105mm",
+    "File foto &amp; video mentah", "Editing foto + video"]) + '</div><div><h2><span class="n">03</span>Ketentuan</h2>' + ul([
+    "<b>DP 50%</b> untuk mengunci tanggal", "<b>Pelunasan</b> paling lambat H-1", "<b>Hasil foto</b> dikirim maksimal 7 hari kerja", "<b>Lokasi:</b> semua sesi berlokasi di SunaRi"]) + '</div></div>'
+l1 += '<h2><span class="n">04</span>Cocok <span class="it">untuk</span></h2><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">' + "".join(
+    f'<div class="card price" style="padding:12px 6px"><h4 style="font-size:14px">{k}</h4></div>' for k in ["Portrait", "Keluarga", "Wisuda", "Produk", "Momen spesial"]) + "</div>"
+l1 += '<div class="card" style="margin-top:22px;text-align:center"><h4>Booking <span class="it">via WhatsApp</span></h4><p style="font-size:15px;font-weight:600">0821-8903-3044</p><p>Sunari Lens: abadikan momenmu.</p></div>'
+DOCS["06_Paket_Foto_Sunari_Lens"] = [l1]
+
 for key, pages in DOCS.items():
     html = "".join(page(p, i + 1, len(pages), "compact" if key.startswith("05") else "") for i, p in enumerate(pages))
     (H / f"{key}.html").write_text(f'<!doctype html><html lang="id"><head><meta charset="utf-8">{FONTS}<style>{CSS}</style></head><body>{html}</body></html>')
