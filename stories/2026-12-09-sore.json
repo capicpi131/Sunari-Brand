@@ -1,0 +1,25 @@
+{
+  "nama": "story-sore-9des",
+  "label": "update <b>sore ini.</b>",
+  "grade": "jernih",
+  "slides": [
+    {
+      "foto": "foto/18-ketapang-kursi-perahu-laut-zoom-9des-1627.jpg",
+      "jam": "16.27",
+      "kicker": "Ide foto",
+      "tebal": "Bingkai daun",
+      "miring": "dan kursi.",
+      "kecil": "zoom 3x, ketapang di atas, kursi di bawah",
+      "top": 880
+    },
+    {
+      "foto": "foto/19-perahu-nelayan-kursi-zoom-9des-1627.jpg",
+      "jam": "16.27",
+      "kicker": "Ide foto",
+      "tebal": "Perahu lewat,",
+      "miring": "tetap tajam.",
+      "kecil": "zoom 5x, ketuk perahu, ikuti geraknya",
+      "top": 1200
+    }
+  ]
+}
