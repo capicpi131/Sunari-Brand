@@ -10,7 +10,7 @@ NOW_T = "Segera Booking"
 NOW = "Sebelum tahun berganti, beri diri Anda jeda: dua malam, satu senja, satu cerita."
 PCT = "10%"; CODE = "AKHIRTAHUN"
 INC_T = "Yang Menanti Anda di SunaRi"
-INC = ["Bungalow kayu tepi Pantai Sunari &nbsp;|&nbsp; Sarapan &nbsp;|&nbsp; Wi-Fi", "Ayunan raksasa gratis &nbsp;|&nbsp; Senja Selayar setiap sore"]
+INC = ["Bungalow kayu tepi Pantai Sunari &nbsp;|&nbsp; Sarapan", "Senja Selayar setiap sore"]
 TNC = "*Syarat &amp; ketentuan berlaku"
 CONTACT = "WA 0821-8903-3044"; HANDLE = "@sunaribeachresortselayar"
 LOGO = "../assets/logo-sunari-driftwood.png"; LOGOC = "../assets/logo-sunari-cream.png"
