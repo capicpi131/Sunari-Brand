@@ -1,52 +1,52 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:ital,wght@1,400;1,600&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}
 @page{size:A4;margin:0}
-body{background:#fff;font-family:Montserrat,sans-serif;color:#2a2a2a;-webkit-font-smoothing:antialiased}
+body{background:#fff;font-family:Montserrat,sans-serif;color:#000;-webkit-font-smoothing:antialiased}
 .pg{position:relative;width:794px;height:1123px;padding:26px}
-.frame{height:100%;border:1px solid #a8a8a8;padding:4px}
+.frame{height:100%;border:1px solid #888;padding:4px}
 .in{height:100%;border:1px solid #dcdcdc;padding:34px 58px 22px;display:flex;flex-direction:column}
 
 /* kepala */
-.head{display:flex;justify-content:space-between;align-items:flex-start;height:118px}
-.title{font-family:'Pinyon Script',cursive;font-size:104px;line-height:.9;color:#111;margin:-6px 0 0 -14px}
-.meta{display:grid;grid-template-columns:auto 118px;column-gap:26px;row-gap:9px;margin-top:22px}
-.meta .k{font-family:'Playfair Display',serif;font-style:italic;font-size:10.5px;letter-spacing:.14em;color:#8a8a8a;text-align:right;text-transform:uppercase}
-.meta .v{font-size:11.5px;letter-spacing:.08em;font-weight:500;text-align:right}
+.head{display:flex;justify-content:space-between;align-items:flex-start;height:150px}
+.title{font-family:'Pinyon Script',cursive;font-size:132px;line-height:.9;color:#000;margin:-8px 0 0 -16px}
+.meta{display:grid;grid-template-columns:auto auto;column-gap:18px;row-gap:10px;margin-top:22px;white-space:nowrap}
+.meta .k{font-family:'Playfair Display',serif;font-style:italic;font-size:11.5px;letter-spacing:.08em;color:#444;text-align:right;text-transform:uppercase}
+.meta .v{font-size:13.5px;letter-spacing:.06em;font-weight:600;color:#000;text-align:right}
 
 /* pihak */
-.parties{display:flex;justify-content:space-between;align-items:center;margin-top:44px}
-.pt{display:grid;grid-template-columns:82px 1fr;font-size:11px;line-height:1.75}
-.pt .k{font-weight:700;letter-spacing:.08em;font-size:9.5px;padding-top:2px}
-.pt .v{color:#666}.pt .v div:first-child{color:#222;font-weight:500}
-.sep{width:250px;border-top:1px solid #333;margin:16px 0 16px 0}
+.parties{display:flex;justify-content:space-between;align-items:center;margin-top:30px}
+.pt{display:grid;grid-template-columns:92px 1fr;font-size:13px;line-height:1.7}
+.pt .k{font-weight:700;letter-spacing:.06em;font-size:11.5px;padding-top:2px;color:#000}
+.pt .v{color:#333}.pt .v div:first-child{color:#000;font-weight:600}
+.sep{width:280px;border-top:1px solid #222;margin:14px 0}
 .logo{width:236px;margin-right:-8px}
 
 /* tabel */
-table{width:100%;border-collapse:collapse;margin-top:56px}
-th{font-size:9px;letter-spacing:.14em;font-weight:700;padding:13px 4px;border-top:1.5px solid #222;border-bottom:1px solid #222;text-align:left}
-td{padding:22px 4px;font-size:11px;vertical-align:top;border-bottom:1px solid #ececec}
-td small{display:block;font-size:8.5px;color:#999;margin-top:5px;letter-spacing:.01em;line-height:1.6;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin-top:40px}
+th{font-size:11px;letter-spacing:.1em;color:#000;font-weight:700;padding:13px 4px;border-top:1.5px solid #222;border-bottom:1px solid #222;text-align:left}
+td{padding:18px 4px;font-size:13.5px;color:#000;vertical-align:top;border-bottom:1px solid #ececec}
+td small{display:block;font-size:11px;color:#444;margin-top:5px;letter-spacing:.01em;line-height:1.6;white-space:nowrap}
 .r{text-align:right}.c{text-align:center}
-tr.tot td{vertical-align:middle;border-top:1.5px solid #222;border-bottom:1.5px solid #222;padding:13px 4px;font-weight:700;font-size:9.5px;letter-spacing:.12em}
-tr.tot td.r{font-size:12px;letter-spacing:.01em}
+tr.tot td{vertical-align:middle;border-top:1.5px solid #222;border-bottom:1.5px solid #222;padding:13px 4px;font-weight:700;font-size:12px;letter-spacing:.1em}
+tr.tot td.r{font-size:15px;letter-spacing:.01em}
 
 /* bawah */
-.bottom{display:flex;justify-content:space-between;align-items:flex-start;margin-top:52px}
+.bottom{display:flex;justify-content:space-between;align-items:flex-start;margin-top:36px}
 .mp{padding-top:30px}
-.mp h3{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:18px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:12px}
-.mp div{font-size:9.5px;letter-spacing:.12em;line-height:2;text-transform:uppercase;color:#333}
-.right{width:262px}
-.row{display:flex;justify-content:flex-end;align-items:baseline;padding:4px 0;color:#555}
-.row span:first-child{font-size:9px;letter-spacing:.12em;margin-right:22px}
-.row span:last-child{font-size:11px;min-width:92px;text-align:right}
+.mp h3{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:21px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
+.mp div{font-size:12px;letter-spacing:.08em;line-height:1.9;text-transform:uppercase;color:#000}
+.right{width:300px}
+.row{display:flex;justify-content:flex-end;align-items:baseline;padding:4px 0;color:#222}
+.row span:first-child{font-size:11px;letter-spacing:.08em;margin-right:18px}
+.row span:last-child{font-size:13.5px;min-width:112px;text-align:right}
 .row.b{border-top:1px solid #222;margin-top:6px;padding-top:11px;color:#111;font-weight:700}
-.row.b span:last-child{font-size:12px}
-.hormat{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:13px;text-align:center;margin-top:26px}
-.ttd{margin-top:66px;border-top:1px solid #222;padding-top:12px;text-align:center}
-.ttd b{display:block;font-size:10.5px;letter-spacing:.16em}
-.ttd span{display:block;font-size:8px;letter-spacing:.14em;color:#999;margin-top:7px}
+.row.b span:last-child{font-size:15px}
+.hormat{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:16px;text-align:center;margin-top:22px}
+.ttd{margin-top:56px;border-top:1px solid #222;padding-top:12px;text-align:center}
+.ttd b{display:block;font-size:13px;letter-spacing:.14em;color:#000}
+.ttd span{display:block;font-size:10px;letter-spacing:.1em;color:#555;margin-top:7px}
 
 /* kaki */
-.foot{margin-top:auto;border-top:1px solid #e2e2e2;padding-top:10px;display:flex;justify-content:space-between;font-size:7.5px;letter-spacing:.12em;color:#9a9a9a}
+.foot{margin-top:auto;border-top:1px solid #e2e2e2;padding-top:10px;display:flex;justify-content:space-between;font-size:8.5px;letter-spacing:.05em;color:#555;gap:20px}
 </style></head><body>
 <div class="pg"><div class="frame"><div class="in">
   <div class="head"><div class="title">Invoice</div><div class="meta"><div class="k">Kategori</div><div class="v">KAMAR</div><div class="k">No. Invoice</div><div class="v">INV-2612-017</div><div class="k">Tanggal</div><div class="v">09.12.2026</div><div class="k">Jatuh Tempo</div><div class="v">25.12.2026</div></div></div>
