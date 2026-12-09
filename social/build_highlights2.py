@@ -46,6 +46,10 @@ ICONS.append(("07e-qna", "Q&A", f'''<g {S}><path d="M40 60 h84 a12 12 0 0 1 12 1
 ICONS.append(("07f-promo", "Promo", f'''<g {S}><path d="M104 40 H156 a8 8 0 0 1 8 8 V100 L96 168 a10 10 0 0 1 -14 0 L36 122 a10 10 0 0 1 0 -14 Z"/>
    <circle cx="136" cy="68" r="9"/></g>
    <path d="M96 84 l7 15 l16 2 l-12 11 l3 16 l-14 -8 l-14 8 l3 -16 l-12 -11 l16 -2 Z" fill="{D}"/>'''))
+ICONS.append(("07i-promo-sunari", "Promo SunaRi", f'''<g transform="translate(0 -8)"><g {S}><path d="M48 46 H152 a8 8 0 0 1 8 8 V80 a14 14 0 0 0 0 28 V134 a8 8 0 0 1 -8 8 H48 a8 8 0 0 1 -8 -8 V108 a14 14 0 0 0 0 -28 V54 a8 8 0 0 1 8 -8 Z"/>
+   <line x1="70" y1="112" x2="130" y2="112"/><line x1="100" y1="72" x2="100" y2="80"/><line x1="78" y1="82" x2="83" y2="87"/><line x1="122" y1="82" x2="117" y2="87"/></g>
+   <path d="M82 112 A18 18 0 0 1 118 112 Z" fill="{D}"/></g>
+   <text x="100" y="180" text-anchor="middle" font-family="Playfair Display" font-size="40" letter-spacing="6" fill="{D}">PROMO</text>'''))
 ICONS.append(("07g-find-us", "Find Us", f'''<g {S}><path d="M100 30 a32 32 0 0 1 32 32 c0 26 -32 58 -32 58 s-32 -32 -32 -58 a32 32 0 0 1 32 -32 Z"/>
    <path d="M50 160 Q74 136 100 150 T146 146" stroke-dasharray="0.1 16"/></g>
    <circle cx="100" cy="62" r="11" fill="{D}"/><circle cx="36" cy="164" r="9" fill="{D}"/>
