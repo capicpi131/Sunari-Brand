@@ -56,7 +56,8 @@ body{background:#fff;font-family:Montserrat,sans-serif;color:#000;-webkit-font-s
 .pt .k{font-weight:700;letter-spacing:.06em;font-size:11.5px;padding-top:2px;color:#000}
 .pt .v{color:#333}.pt .v div:first-child{color:#000;font-weight:600}
 .sep{width:280px;border-top:1px solid #222;margin:14px 0}
-.logo{width:276px;margin:56px -34px 0 0;flex-shrink:0}
+.logobox{flex:1;min-width:0;margin-left:28px;display:flex;justify-content:flex-end;align-items:center}
+.logo{width:100%;max-width:262px;display:block}
 
 /* tabel */
 table{width:100%;border-collapse:collapse;margin-top:30px}
@@ -159,7 +160,7 @@ def main(path):
       <div class="sep"></div>
       <div class="pt"><div class="k">{T["dari"]}</div><div class="v">{lines(T["dari_v"])}</div></div>
     </div>
-    <img class="logo" src="assets/logo-hitam.png" alt="SunaRi Beach Resort Selayar">
+    <div class="logobox"><img class="logo" src="assets/logo-hitam.png" alt="SunaRi Beach Resort Selayar"></div>
   </div>
   <table>
     <thead><tr>{head}</tr></thead>
