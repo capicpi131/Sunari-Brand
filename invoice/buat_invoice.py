@@ -49,6 +49,9 @@ tr.tot td.r{font-size:15px;letter-spacing:.01em}
 .mp{padding-top:30px}
 .mp h3{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:21px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
 .mp div{font-size:12px;letter-spacing:.08em;line-height:1.9;text-transform:uppercase;color:#000}
+.qr{display:flex;align-items:center;gap:14px;margin-top:22px}
+.qr img{width:92px;height:92px;border:1px solid #222;padding:3px;display:block}
+.qr p{font-size:11px;line-height:1.6;color:#333}.qr p b{display:block;font-size:12px;letter-spacing:.06em;color:#000;margin-bottom:2px}
 .right{width:300px}
 .row{display:flex;justify-content:flex-end;align-items:baseline;padding:4px 0;color:#222}
 .row span:first-child{font-size:11px;letter-spacing:.08em;margin-right:18px}
@@ -93,7 +96,8 @@ def main(path):
     <tbody>{rows}<tr class="tot"><td colspan="3">TOTAL</td><td class="r">{rp(total)}</td></tr></tbody>
   </table>
   <div class="bottom">
-    <div class="mp"><h3>Metode Pembayaran</h3>{lines(BAYAR)}</div>
+    <div class="mp"><h3>Metode Pembayaran</h3>{lines(BAYAR)}
+      <section class="qr"><img src="assets/qr-whatsapp.png" alt="QR WhatsApp"><p><b>SCAN UNTUK CHAT</b>WhatsApp SunaRi<br>konfirmasi &amp; bukti transfer</p></section></div>
     <div class="right">
       <div class="row"><span>TOTAL TAGIHAN</span><span>{rp(total)}</span></div>
       <div class="row"><span>DP {pct}%</span><span>– {rp(dp)}</span></div>
