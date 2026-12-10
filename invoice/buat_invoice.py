@@ -87,10 +87,6 @@ tr.tot td.r{font-size:15px;letter-spacing:.01em}
 .ttd span{display:block;font-size:10px;letter-spacing:.1em;color:#555;margin-top:7px}
 
 .sub{font-family:'Playfair Display',serif;font-style:italic;font-size:20px;margin:4px 0 6px}
-.stamp{display:inline-block;margin:6px 0 0 auto;border:2.5px solid #111;color:#111;padding:6px 18px 5px;font-weight:700;font-size:22px;letter-spacing:.3em;transform:rotate(-6deg)}
-.right{position:relative}.stampwrap{position:absolute;right:6px;bottom:56px}
-.lunas .ttd{margin-top:62px}
-.lunas .tc{margin-top:24px}
 .mp .note{font-size:13px;line-height:1.8;color:#222;text-transform:none;letter-spacing:0}
 
 /* kaki */
@@ -146,8 +142,7 @@ def main(path):
         kiri = f'<div class="mp"><h3>{T["d_lunas"]}</h3><div class="note">{"<br>".join(d.get("pembayaran", []))}<br>{T["thanks"]}</div>{qr}</div>'
         ringkas = (f'<div class="row"><span>{T["r_total"]}</span><span>{m(total)}</span></div>'
                    f'<div class="row"><span>{T["r_paid"]}</span><span>{m(total)}</span></div>'
-                   f'<div class="row b"><span>{T["r_bal"]}</span><span>{m(0)}</span></div>'
-                   f'<div class="stampwrap"><div class="stamp">{T["paid"]}</div></div>')
+                   f'<div class="row b"><span>{T["r_bal"]}</span><span>{m(0)}</span></div>')
     else:
         kiri = f'<div class="mp"><h3>{T["mp"]}</h3>{lines(BAYAR)}{qr}</div>'
         ringkas = (f'<div class="row"><span>{"TOTAL PENAWARAN" if quo else "TOTAL TAGIHAN"}</span><span>{m(total)}</span></div>'
