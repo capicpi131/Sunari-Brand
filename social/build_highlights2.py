@@ -50,6 +50,10 @@ ICONS.append(("07i-promo-sunari", "Promo SunaRi", f'''<g transform="translate(0 
    <line x1="70" y1="112" x2="130" y2="112"/><line x1="100" y1="72" x2="100" y2="80"/><line x1="78" y1="82" x2="83" y2="87"/><line x1="122" y1="82" x2="117" y2="87"/></g>
    <path d="M82 112 A18 18 0 0 1 118 112 Z" fill="{D}"/></g>
    <text x="100" y="180" text-anchor="middle" font-family="Playfair Display" font-size="40" letter-spacing="6" fill="{D}">PROMO</text>'''))
+ICONS.append(("07k-drink", "Drink", f'''<g {S}><path d="M56 70 H144 L132 156 a9 9 0 0 1 -9 8 H77 a9 9 0 0 1 -9 -8 Z"/>
+   <line x1="63" y1="104" x2="137" y2="104"/><path d="M110 70 L126 28 H148"/>
+   <path d="M44 70 a14 14 0 0 1 28 0 Z"/><path d="M80 130 q7 -6 14 0 t14 0 t14 0"/></g>
+   <path d="M84 104 A16 16 0 0 1 116 104 Z" fill="{D}"/>'''))
 ICONS.append(("07g-find-us", "Find Us", f'''<g {S}><path d="M100 30 a32 32 0 0 1 32 32 c0 26 -32 58 -32 58 s-32 -32 -32 -58 a32 32 0 0 1 32 -32 Z"/>
    <path d="M50 160 Q74 136 100 150 T146 146" stroke-dasharray="0.1 16"/></g>
    <circle cx="100" cy="62" r="11" fill="{D}"/><circle cx="36" cy="164" r="9" fill="{D}"/>
