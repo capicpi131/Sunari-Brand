@@ -1,4 +1,4 @@
-"""Invoice SunaRi: data JSON -> HTML A4 -> PNG (2x) + PDF.
+"""Invoice / penawaran SunaRi ("jenis": "penawaran" di JSON): data JSON -> HTML A4 -> PNG (2x) + PDF.
 Pakai: python3 invoice/buat_invoice.py invoice/data/<file>.json"""
 import json, pathlib, subprocess, sys
 
@@ -26,6 +26,7 @@ body{background:#fff;font-family:Montserrat,sans-serif;color:#000;-webkit-font-s
 /* kepala */
 .head{display:flex;justify-content:space-between;align-items:flex-start;height:168px}
 .title{font-family:'Pinyon Script',cursive;font-size:132px;line-height:.9;color:#000;margin:34px 0 0 -16px}
+.title.sm{font-size:86px;margin-top:56px}
 .meta{display:grid;grid-template-columns:auto auto;column-gap:18px;row-gap:10px;margin-top:22px;white-space:nowrap}
 .meta .k{font-family:'Playfair Display',serif;font-style:italic;font-size:11.5px;letter-spacing:.08em;color:#444;text-align:right;text-transform:uppercase}
 .meta .v{font-size:13.5px;letter-spacing:.06em;font-weight:600;color:#000;text-align:right}
@@ -40,10 +41,10 @@ body{background:#fff;font-family:Montserrat,sans-serif;color:#000;-webkit-font-s
 
 /* tabel */
 table{width:100%;border-collapse:collapse;margin-top:30px}
-th{font-size:11px;letter-spacing:.1em;color:#000;font-weight:700;padding:13px 4px;border-top:1.5px solid #222;border-bottom:1px solid #222;text-align:left}
+th{white-space:nowrap;font-size:11px;letter-spacing:.1em;color:#000;font-weight:700;padding:13px 4px;border-top:1.5px solid #222;border-bottom:1px solid #222;text-align:left}
 td{padding:18px 4px;font-size:13.5px;color:#000;vertical-align:top;border-bottom:1px solid #ececec}
 td small{display:block;font-size:11px;color:#444;margin-top:5px;letter-spacing:.01em;line-height:1.6;white-space:nowrap}
-.r{text-align:right}.c{text-align:center}
+.r{text-align:right;white-space:nowrap}.c{text-align:center}
 tr.tot td{vertical-align:middle;border-top:1.5px solid #222;border-bottom:1.5px solid #222;padding:13px 4px;font-weight:700;font-size:12px;letter-spacing:.1em}
 tr.tot td.r{font-size:15px;letter-spacing:.01em}
 
@@ -80,15 +81,20 @@ def main(path):
     d = json.loads(pathlib.Path(path).read_text())
     total = sum(i["harga"] * i["qty"] for i in d["items"])
     pct = d.get("dp_persen", 50); dp = round(total * pct / 100)
+    quo = d.get("jenis") == "penawaran"
+    judul = "Penawaran" if quo else "Invoice"
+    tempo = ("Berlaku Hingga", d["berlaku_hingga"]) if quo else ("Jatuh Tempo", d["jatuh_tempo"])
     meta = "".join(f'<div class="k">{k}</div><div class="v">{v}</div>' for k, v in
-                   [("Kategori", d["kategori"]), ("No. Invoice", d["no"]), ("Tanggal", d["tanggal"]), ("Jatuh Tempo", d["jatuh_tempo"])])
+                   [("Kategori", d["kategori"]), (f"No. {judul}", d["no"]), ("Tanggal", d["tanggal"]), tempo])
+    ketentuan = ([f"Penawaran berlaku hingga {d['berlaku_hingga']} dan bergantung pada ketersediaan kamar.",
+                  "Pemesanan terkonfirmasi setelah DP {pct}% diterima sebagai tanda jadi."] + KETENTUAN[1:]) if quo else KETENTUAN
     ket = lambda i: "<br>".join(i["ket"]) if isinstance(i.get("ket"), list) else i.get("ket", "")
     lines = lambda xs: "".join(f"<div>{x}</div>" for x in xs)
     rows = "".join(f'<tr><td>{i["nama"]}<small>{ket(i)}</small></td><td class="r">{rp(i["harga"])}</td>'
                    f'<td class="c">{i["qty"]}</td><td class="r">{rp(i["harga"] * i["qty"])}</td></tr>' for i in d["items"])
     html = f'''<!doctype html><html lang="id"><head><meta charset="utf-8">{FONTS}<style>{CSS}</style></head><body>
 <div class="pg"><div class="frame"><div class="in">
-  <div class="head"><div class="title">Invoice</div><div class="meta">{meta}</div></div>
+  <div class="head"><div class="title{' sm' if quo else ''}">{judul}</div><div class="meta">{meta}</div></div>
   <div class="parties">
     <div>
       <div class="pt"><div class="k">KEPADA:</div><div class="v">{lines([d["kepada"], *d["detail_tamu"]])}</div></div>
@@ -105,14 +111,14 @@ def main(path):
     <div class="mp"><h3>Metode Pembayaran</h3>{lines(BAYAR)}
       <section class="qr"><img src="assets/qr-whatsapp.png" alt="QR WhatsApp"><p><b>SCAN UNTUK CHAT</b>WhatsApp SunaRi<br>konfirmasi &amp; bukti transfer</p></section></div>
     <div class="right">
-      <div class="row"><span>TOTAL TAGIHAN</span><span>{rp(total)}</span></div>
-      <div class="row"><span>DP {pct}% (TANDA JADI)</span><span>– {rp(dp)}</span></div>
+      <div class="row"><span>{"TOTAL PENAWARAN" if quo else "TOTAL TAGIHAN"}</span><span>{rp(total)}</span></div>
+      <div class="row"><span>DP {pct}% (TANDA JADI)</span><span>{"" if quo else "– "}{rp(dp)}</span></div>
       <div class="row b"><span>SISA (SAAT CHECK-IN)</span><span>{rp(total - dp)}</span></div>
       <div class="hormat">Hormat kami,</div>
       <div class="ttd"><b>{d["penandatangan"]}</b><span>SUNARI BEACH RESORT SELAYAR</span></div>
     </div>
   </div>
-  <div class="tc"><h4>Ketentuan</h4><ol>{"".join(f"<li>{k.format(pct=pct)}</li>" for k in KETENTUAN)}</ol></div>
+  <div class="tc"><h4>Ketentuan</h4><ol>{"".join(f"<li>{k.format(pct=pct)}</li>" for k in ketentuan)}</ol></div>
   <div class="foot"><span>PEMBAYARAN DIANGGAP LUNAS SETELAH DANA DITERIMA</span><span>IG @SUNARIBEACHRESORTSELAYAR · WA +62 821-8903-3044</span></div>
 </div></div></div></body></html>'''
     out = HERE / f"{pathlib.Path(path).stem}.html"; out.write_text(html)

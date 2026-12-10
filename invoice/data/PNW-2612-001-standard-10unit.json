@@ -1,0 +1,26 @@
+{
+  "jenis": "penawaran",
+  "kategori": "KAMAR",
+  "no": "PNW-2612-001",
+  "tanggal": "10.12.2026",
+  "berlaku_hingga": "17.12.2026",
+  "kepada": "Yth. Bapak/Ibu",
+  "detail_tamu": [
+    "Check-in: Jumat, 1 Jan 2027 (14.00)",
+    "Check-out: Senin, 4 Jan 2027 (12.00)",
+    "3 malam · 10 unit · waktu WITA"
+  ],
+  "items": [
+    {
+      "nama": "Standard Room + Extra Bed",
+      "ket": [
+        "10 unit × 3 malam · Rp 900.000 per unit/malam",
+        "Termasuk extra bed & sarapan"
+      ],
+      "harga": 900000,
+      "qty": 30
+    }
+  ],
+  "dp_persen": 50,
+  "penandatangan": "SOFYANDI"
+}
