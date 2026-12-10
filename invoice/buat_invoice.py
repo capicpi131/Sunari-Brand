@@ -152,7 +152,7 @@ def main(path):
     html = f'''<!doctype html><html lang="{"en" if en else "id"}"><head><meta charset="utf-8">{FONTS}<style>{CSS}</style></head><body>
 <div class="pg{' lunas' if lunas else ''}"><div class="frame"><div class="in">
   <div class="head"><div class="title{' sm' if quo else ''}">{judul}</div><div class="meta">{meta}</div></div>
-  {f'<div class="sub">{T["sub_lunas"]}</div>' if lunas else ''}
+  {f'<div class="sub">{d["subjudul"]}</div>' if d.get("subjudul") else ''}
   <div class="parties">
     <div>
       <div class="pt"><div class="k">{T["kepada"]}</div><div class="v">{lines([d["kepada"], *d["detail_tamu"]])}</div></div>
