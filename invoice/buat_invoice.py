@@ -6,6 +6,9 @@ HERE = pathlib.Path(__file__).resolve().parent
 
 DARI = ["SunaRi Beach Resort Selayar", "Jl. Poros Benteng – Appatana KM 14",
         "Desa Patikarya, Kep. Selayar, Sulsel", "+62 821-8903-3044"]
+KETENTUAN = ["DP {pct}% dibayar saat pemesanan sebagai tanda jadi.",
+             "DP tidak dapat dikembalikan (non-refundable), tetapi dapat dijadwalkan ulang (reschedule).",
+             "Sisa pembayaran dilunasi saat check-in."]
 BAYAR = ["Transfer Bank: BRI", "No. Rek: 025701011852534", "A.N. A A Gede Eka Putra", "Tunai"]
 
 
@@ -21,14 +24,14 @@ body{background:#fff;font-family:Montserrat,sans-serif;color:#000;-webkit-font-s
 .in{height:100%;border:1px solid #dcdcdc;padding:34px 58px 22px;display:flex;flex-direction:column}
 
 /* kepala */
-.head{display:flex;justify-content:space-between;align-items:flex-start;height:176px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;height:168px}
 .title{font-family:'Pinyon Script',cursive;font-size:132px;line-height:.9;color:#000;margin:34px 0 0 -16px}
 .meta{display:grid;grid-template-columns:auto auto;column-gap:18px;row-gap:10px;margin-top:22px;white-space:nowrap}
 .meta .k{font-family:'Playfair Display',serif;font-style:italic;font-size:11.5px;letter-spacing:.08em;color:#444;text-align:right;text-transform:uppercase}
 .meta .v{font-size:13.5px;letter-spacing:.06em;font-weight:600;color:#000;text-align:right}
 
 /* pihak */
-.parties{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.parties{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
 .pt{display:grid;white-space:nowrap;grid-template-columns:92px 1fr;font-size:13px;line-height:1.7}
 .pt .k{font-weight:700;letter-spacing:.06em;font-size:11.5px;padding-top:2px;color:#000}
 .pt .v{color:#333}.pt .v div:first-child{color:#000;font-weight:600}
@@ -36,7 +39,7 @@ body{background:#fff;font-family:Montserrat,sans-serif;color:#000;-webkit-font-s
 .logo{width:276px;margin:56px -34px 0 0;flex-shrink:0}
 
 /* tabel */
-table{width:100%;border-collapse:collapse;margin-top:40px}
+table{width:100%;border-collapse:collapse;margin-top:30px}
 th{font-size:11px;letter-spacing:.1em;color:#000;font-weight:700;padding:13px 4px;border-top:1.5px solid #222;border-bottom:1px solid #222;text-align:left}
 td{padding:18px 4px;font-size:13.5px;color:#000;vertical-align:top;border-bottom:1px solid #ececec}
 td small{display:block;font-size:11px;color:#444;margin-top:5px;letter-spacing:.01em;line-height:1.6;white-space:nowrap}
@@ -45,12 +48,12 @@ tr.tot td{vertical-align:middle;border-top:1.5px solid #222;border-bottom:1.5px 
 tr.tot td.r{font-size:15px;letter-spacing:.01em}
 
 /* bawah */
-.bottom{display:flex;justify-content:space-between;align-items:flex-start;margin-top:36px}
-.mp{padding-top:30px}
+.bottom{display:flex;justify-content:space-between;align-items:flex-start;margin-top:22px}
+.mp{padding-top:24px}
 .mp h3{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:21px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
 .mp div{font-size:12px;letter-spacing:.08em;line-height:1.9;text-transform:uppercase;color:#000}
-.qr{display:flex;align-items:center;gap:14px;margin-top:22px}
-.qr img{width:92px;height:92px;border:1px solid #222;padding:3px;display:block}
+.qr{display:flex;align-items:center;gap:14px;margin-top:14px}
+.qr img{width:84px;height:84px;border:1px solid #222;padding:3px;display:block}
 .qr p{font-size:11px;line-height:1.6;color:#333}.qr p b{display:block;font-size:12px;letter-spacing:.06em;color:#000;margin-bottom:2px}
 .right{width:300px}
 .row{display:flex;justify-content:flex-end;align-items:baseline;padding:4px 0;color:#222}
@@ -58,13 +61,16 @@ tr.tot td.r{font-size:15px;letter-spacing:.01em}
 .row span:last-child{font-size:13.5px;min-width:112px;text-align:right}
 .row.b{border-top:1px solid #222;margin-top:6px;padding-top:11px;color:#111;font-weight:700}
 .row.b span:last-child{font-size:15px}
-.hormat{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:16px;text-align:center;margin-top:22px}
-.ttd{margin-top:56px;border-top:1px solid #222;padding-top:12px;text-align:center}
+.hormat{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:16px;text-align:center;margin-top:16px}
+.ttd{margin-top:44px;border-top:1px solid #222;padding-top:12px;text-align:center}
 .ttd b{display:block;font-size:13px;letter-spacing:.14em;color:#000}
 .ttd span{display:block;font-size:10px;letter-spacing:.1em;color:#555;margin-top:7px}
 
 /* kaki */
-.foot{margin-top:auto;border-top:1px solid #e2e2e2;padding-top:10px;display:flex;justify-content:space-between;font-size:8.5px;letter-spacing:.05em;color:#555;gap:20px}
+.tc{margin-top:auto;margin-bottom:14px;border-top:1px solid #222;padding-top:10px}
+.tc h4{font-size:11px;letter-spacing:.14em;font-weight:700;text-transform:uppercase;margin-bottom:6px}
+.tc ol{padding-left:16px;font-size:11px;line-height:1.6;color:#222}
+.foot{border-top:1px solid #e2e2e2;padding-top:10px;display:flex;justify-content:space-between;font-size:8.5px;letter-spacing:.05em;color:#555;gap:20px}
 """
 FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:ital,wght@1,400;1,600'
          '&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">')
@@ -100,12 +106,13 @@ def main(path):
       <section class="qr"><img src="assets/qr-whatsapp.png" alt="QR WhatsApp"><p><b>SCAN UNTUK CHAT</b>WhatsApp SunaRi<br>konfirmasi &amp; bukti transfer</p></section></div>
     <div class="right">
       <div class="row"><span>TOTAL TAGIHAN</span><span>{rp(total)}</span></div>
-      <div class="row"><span>DP {pct}%</span><span>– {rp(dp)}</span></div>
+      <div class="row"><span>DP {pct}% (TANDA JADI)</span><span>– {rp(dp)}</span></div>
       <div class="row b"><span>SISA (SAAT CHECK-IN)</span><span>{rp(total - dp)}</span></div>
       <div class="hormat">Hormat kami,</div>
       <div class="ttd"><b>{d["penandatangan"]}</b><span>SUNARI BEACH RESORT SELAYAR</span></div>
     </div>
   </div>
+  <div class="tc"><h4>Ketentuan</h4><ol>{"".join(f"<li>{k.format(pct=pct)}</li>" for k in KETENTUAN)}</ol></div>
   <div class="foot"><span>PEMBAYARAN DIANGGAP LUNAS SETELAH DANA DITERIMA</span><span>IG @SUNARIBEACHRESORTSELAYAR · WA +62 821-8903-3044</span></div>
 </div></div></div></body></html>'''
     out = HERE / f"{pathlib.Path(path).stem}.html"; out.write_text(html)
