@@ -1,19 +1,38 @@
-"""Invoice / penawaran SunaRi ("jenis": "penawaran" di JSON): data JSON -> HTML A4 -> PNG (2x) + PDF.
+"""Invoice / penawaran / kwitansi SunaRi ("jenis": "invoice" | "penawaran" | "lunas", "bahasa": "id" | "en"): data JSON -> HTML A4 -> PNG (2x) + PDF.
 Pakai: python3 invoice/buat_invoice.py invoice/data/<file>.json"""
 import json, pathlib, subprocess, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 
-DARI = ["SunaRi Beach Resort Selayar", "Jl. Poros Benteng – Appatana KM 14",
-        "Desa Patikarya, Kep. Selayar, Sulsel", "+62 821-8903-3044"]
 KETENTUAN = ["DP {pct}% dibayar saat pemesanan sebagai tanda jadi.",
              "DP tidak dapat dikembalikan (non-refundable), tetapi dapat dijadwalkan ulang (reschedule).",
              "Sisa pembayaran dilunasi saat check-in."]
 BAYAR = ["Transfer Bank: BRI", "No. Rek: 025701011852534", "A.N. A A Gede Eka Putra", "Tunai"]
 
 
-def rp(n):
-    return "Rp " + f"{n:,.0f}".replace(",", ".")
+TEKS = {
+    "id": dict(kepada="KEPADA:", dari="DARI:", desk="DESKRIPSI", harga="HARGA SATUAN", qty="QTY", malam="MALAM", kamar="UNIT",
+               total="TOTAL", kategori="Kategori", tanggal="Tanggal", mp="Metode Pembayaran", hormat="Hormat kami,",
+               scan="SCAN UNTUK CHAT", scan2="WhatsApp SunaRi<br>konfirmasi &amp; bukti transfer", tc="Ketentuan",
+               foot="PEMBAYARAN DIANGGAP LUNAS SETELAH DANA DITERIMA",
+               dari_v=["SunaRi Beach Resort Selayar", "Jl. Poros Benteng – Appatana KM 14", "Desa Patikarya, Kep. Selayar, Sulsel", "+62 821-8903-3044"],
+               t_lunas="Kwitansi", no_lunas="No. Kwitansi", status="Status", paid="LUNAS", sub_lunas="Lunas · Pembayaran Diterima",
+               r_total="TOTAL", r_paid="DIBAYAR", r_bal="SISA", d_lunas="Detail Pembayaran", thanks="Terima kasih telah menginap di SunaRi."),
+    "en": dict(kepada="BILL TO:", dari="FROM:", desk="DESCRIPTION", harga="RATE / NIGHT", qty="QTY", malam="NIGHTS", kamar="ROOM",
+               total="TOTAL", kategori="Category", tanggal="Date", mp="Payment Method", hormat="Sincerely,",
+               scan="SCAN TO CHAT", scan2="SunaRi on WhatsApp<br>bookings &amp; enquiries", tc="Notes",
+               foot="THANK YOU FOR STAYING WITH US",
+               dari_v=["SunaRi Beach Resort Selayar", "Jl. Poros Benteng – Appatana KM 14", "Desa Patikarya, Kep. Selayar, South Sulawesi", "+62 821-8903-3044"],
+               t_lunas="Receipt", no_lunas="Receipt No.", status="Status", paid="PAID", sub_lunas="Paid in Full · Payment Received",
+               r_total="TOTAL", r_paid="PAID", r_bal="BALANCE DUE", d_lunas="Payment Details", thanks="Thank you for staying with us at SunaRi."),
+}
+
+
+def uang(n, en=False):
+    return f"IDR {n:,.0f}" if en else "Rp " + f"{n:,.0f}".replace(",", ".")
+
+
+rp = uang
 
 
 CSS = """*{margin:0;padding:0;box-sizing:border-box}
@@ -67,6 +86,13 @@ tr.tot td.r{font-size:15px;letter-spacing:.01em}
 .ttd b{display:block;font-size:13px;letter-spacing:.14em;color:#000}
 .ttd span{display:block;font-size:10px;letter-spacing:.1em;color:#555;margin-top:7px}
 
+.sub{font-family:'Playfair Display',serif;font-style:italic;font-size:20px;margin:28px 0 0}
+.stamp{display:inline-block;margin:6px 0 0 auto;border:2.5px solid #111;color:#111;padding:6px 18px 5px;font-weight:700;font-size:22px;letter-spacing:.3em;transform:rotate(-6deg)}
+.right{position:relative}.stampwrap{position:absolute;right:6px;bottom:56px}
+.lunas .ttd{margin-top:62px}
+.lunas .tc{margin-top:24px}
+.mp .note{font-size:13px;line-height:1.8;color:#222;text-transform:none;letter-spacing:0}
+
 /* kaki */
 .tc{margin-top:auto;margin-bottom:14px;border-top:1px solid #222;padding-top:10px}
 .tc h4{font-size:11px;letter-spacing:.14em;font-weight:700;text-transform:uppercase;margin-bottom:6px}
@@ -79,51 +105,85 @@ FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&fam
 
 def main(path):
     d = json.loads(pathlib.Path(path).read_text())
-    total = sum(i["harga"] * i["qty"] for i in d["items"])
+    en = d.get("bahasa") == "en"; T = TEKS["en" if en else "id"]; m = lambda n: uang(n, en)
+    jenis = d.get("jenis", "invoice"); quo = jenis == "penawaran"; lunas = jenis == "lunas"
+    malam_mode = any("malam" in i for i in d["items"])
+    sub = lambda i: i["harga"] * (i.get("kamar", 1) * i["malam"] if "malam" in i else i["qty"])
+    total = sum(sub(i) for i in d["items"])
     pct = d.get("dp_persen", 50); dp = round(total * pct / 100)
-    quo = d.get("jenis") == "penawaran"
-    judul = "Penawaran" if quo else "Invoice"
-    tempo = ("Berlaku Hingga", d["berlaku_hingga"]) if quo else ("Jatuh Tempo", d["jatuh_tempo"])
-    meta = "".join(f'<div class="k">{k}</div><div class="v">{v}</div>' for k, v in
-                   [("Kategori", d["kategori"]), (f"No. {judul}", d["no"]), ("Tanggal", d["tanggal"]), tempo])
-    ketentuan = ([f"Penawaran berlaku hingga {d['berlaku_hingga']} dan bergantung pada ketersediaan kamar.",
-                  "Pemesanan terkonfirmasi setelah DP {pct}% diterima sebagai tanda jadi."] + KETENTUAN[1:]) if quo else KETENTUAN
+
+    if lunas:
+        judul, info = T["t_lunas"], [(T["kategori"], d["kategori"]), (T["no_lunas"], d["no"]), (T["tanggal"], d["tanggal"]), (T["status"], T["paid"])]
+    else:
+        judul = "Penawaran" if quo else "Invoice"
+        tempo = ("Berlaku Hingga", d["berlaku_hingga"]) if quo else ("Jatuh Tempo", d["jatuh_tempo"])
+        info = [(T["kategori"], d["kategori"]), (f"No. {judul}", d["no"]), (T["tanggal"], d["tanggal"]), tempo]
+    meta = "".join(f'<div class="k">{k}</div><div class="v">{v}</div>' for k, v in info)
+
+    if lunas:
+        ketentuan = d.get("catatan", [])
+    elif quo:
+        ketentuan = [f"Penawaran berlaku hingga {d['berlaku_hingga']} dan bergantung pada ketersediaan kamar.",
+                     "Pemesanan terkonfirmasi setelah DP {pct}% diterima sebagai tanda jadi."] + KETENTUAN[1:]
+    else:
+        ketentuan = KETENTUAN
+
     ket = lambda i: "<br>".join(i["ket"]) if isinstance(i.get("ket"), list) else i.get("ket", "")
     lines = lambda xs: "".join(f"<div>{x}</div>" for x in xs)
-    rows = "".join(f'<tr><td>{i["nama"]}<small>{ket(i)}</small></td><td class="r">{rp(i["harga"])}</td>'
-                   f'<td class="c">{i["qty"]}</td><td class="r">{rp(i["harga"] * i["qty"])}</td></tr>' for i in d["items"])
-    html = f'''<!doctype html><html lang="id"><head><meta charset="utf-8">{FONTS}<style>{CSS}</style></head><body>
-<div class="pg"><div class="frame"><div class="in">
+    if malam_mode:
+        head = f'<th style="width:42%">{T["desk"]}</th><th class="r">{T["harga"]}</th><th class="c">{T["kamar"]}</th><th class="c">{T["malam"]}</th><th class="r">{T["total"] if not en else "AMOUNT"}</th>'
+        rows = "".join(f'<tr><td>{i["nama"]}<small>{ket(i)}</small></td><td class="r">{m(i["harga"])}</td><td class="c">{i.get("kamar", 1)}</td>'
+                       f'<td class="c">{i["malam"]}</td><td class="r">{m(sub(i))}</td></tr>' for i in d["items"])
+        span = 4
+    else:
+        head = f'<th style="width:50%">{T["desk"]}</th><th class="r">HARGA SATUAN</th><th class="c" style="width:12%">QTY</th><th class="r">TOTAL</th>'
+        rows = "".join(f'<tr><td>{i["nama"]}<small>{ket(i)}</small></td><td class="r">{m(i["harga"])}</td>'
+                       f'<td class="c">{i["qty"]}</td><td class="r">{m(sub(i))}</td></tr>' for i in d["items"])
+        span = 3
+
+    qr = f'<section class="qr"><img src="assets/qr-whatsapp.png" alt="QR WhatsApp"><p><b>{T["scan"]}</b>{T["scan2"]}</p></section>'
+    if lunas:
+        kiri = f'<div class="mp"><h3>{T["d_lunas"]}</h3><div class="note">{"<br>".join(d.get("pembayaran", []))}<br>{T["thanks"]}</div>{qr}</div>'
+        ringkas = (f'<div class="row"><span>{T["r_total"]}</span><span>{m(total)}</span></div>'
+                   f'<div class="row"><span>{T["r_paid"]}</span><span>{m(total)}</span></div>'
+                   f'<div class="row b"><span>{T["r_bal"]}</span><span>{m(0)}</span></div>'
+                   f'<div class="stampwrap"><div class="stamp">{T["paid"]}</div></div>')
+    else:
+        kiri = f'<div class="mp"><h3>{T["mp"]}</h3>{lines(BAYAR)}{qr}</div>'
+        ringkas = (f'<div class="row"><span>{"TOTAL PENAWARAN" if quo else "TOTAL TAGIHAN"}</span><span>{m(total)}</span></div>'
+                   f'<div class="row"><span>DP {pct}% (TANDA JADI)</span><span>{"" if quo else "– "}{m(dp)}</span></div>'
+                   f'<div class="row b"><span>SISA (SAAT CHECK-IN)</span><span>{m(total - dp)}</span></div>')
+    tc = f'<div class="tc"><h4>{T["tc"]}</h4><ol>{"".join(f"<li>{k.format(pct=pct)}</li>" for k in ketentuan)}</ol></div>' if ketentuan else '<div class="tc" style="border:0"></div>'
+    html = f'''<!doctype html><html lang="{"en" if en else "id"}"><head><meta charset="utf-8">{FONTS}<style>{CSS}</style></head><body>
+<div class="pg{' lunas' if lunas else ''}"><div class="frame"><div class="in">
   <div class="head"><div class="title{' sm' if quo else ''}">{judul}</div><div class="meta">{meta}</div></div>
+  {f'<div class="sub">{T["sub_lunas"]}</div>' if lunas else ''}
   <div class="parties">
     <div>
-      <div class="pt"><div class="k">KEPADA:</div><div class="v">{lines([d["kepada"], *d["detail_tamu"]])}</div></div>
+      <div class="pt"><div class="k">{T["kepada"]}</div><div class="v">{lines([d["kepada"], *d["detail_tamu"]])}</div></div>
       <div class="sep"></div>
-      <div class="pt"><div class="k">DARI:</div><div class="v">{lines(DARI)}</div></div>
+      <div class="pt"><div class="k">{T["dari"]}</div><div class="v">{lines(T["dari_v"])}</div></div>
     </div>
     <img class="logo" src="assets/logo-hitam.png" alt="SunaRi Beach Resort Selayar">
   </div>
   <table>
-    <thead><tr><th style="width:50%">DESKRIPSI</th><th class="r">HARGA SATUAN</th><th class="c" style="width:12%">QTY</th><th class="r">TOTAL</th></tr></thead>
-    <tbody>{rows}<tr class="tot"><td colspan="3">TOTAL</td><td class="r">{rp(total)}</td></tr></tbody>
+    <thead><tr>{head}</tr></thead>
+    <tbody>{rows}<tr class="tot"><td colspan="{span}">{T["total"]}</td><td class="r">{m(total)}</td></tr></tbody>
   </table>
   <div class="bottom">
-    <div class="mp"><h3>Metode Pembayaran</h3>{lines(BAYAR)}
-      <section class="qr"><img src="assets/qr-whatsapp.png" alt="QR WhatsApp"><p><b>SCAN UNTUK CHAT</b>WhatsApp SunaRi<br>konfirmasi &amp; bukti transfer</p></section></div>
+    {kiri}
     <div class="right">
-      <div class="row"><span>{"TOTAL PENAWARAN" if quo else "TOTAL TAGIHAN"}</span><span>{rp(total)}</span></div>
-      <div class="row"><span>DP {pct}% (TANDA JADI)</span><span>{"" if quo else "– "}{rp(dp)}</span></div>
-      <div class="row b"><span>SISA (SAAT CHECK-IN)</span><span>{rp(total - dp)}</span></div>
-      <div class="hormat">Hormat kami,</div>
+      {ringkas}
+      <div class="hormat">{T["hormat"]}</div>
       <div class="ttd"><b>{d["penandatangan"]}</b><span>SUNARI BEACH RESORT SELAYAR</span></div>
     </div>
   </div>
-  <div class="tc"><h4>Ketentuan</h4><ol>{"".join(f"<li>{k.format(pct=pct)}</li>" for k in ketentuan)}</ol></div>
-  <div class="foot"><span>PEMBAYARAN DIANGGAP LUNAS SETELAH DANA DITERIMA</span><span>IG @SUNARIBEACHRESORTSELAYAR · WA +62 821-8903-3044</span></div>
+  {tc}
+  <div class="foot"><span>{T["foot"]}</span><span>IG @SUNARIBEACHRESORTSELAYAR · WA +62 821-8903-3044</span></div>
 </div></div></div></body></html>'''
     out = HERE / f"{pathlib.Path(path).stem}.html"; out.write_text(html)
     subprocess.run(["node", str(HERE / "render_invoice.js"), str(out)], check=True)
-    print("total", rp(total), "| dp", rp(dp), "| sisa", rp(total - dp))
+    print("total", m(total), "| dp", m(dp), "| sisa", m(total - dp))
 
 
 if __name__ == "__main__":
