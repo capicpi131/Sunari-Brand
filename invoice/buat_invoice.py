@@ -16,14 +16,14 @@ TEKS = {
                scan="SCAN UNTUK CHAT", scan2="WhatsApp SunaRi<br>konfirmasi &amp; bukti transfer", tc="Ketentuan",
                foot="PEMBAYARAN DIANGGAP LUNAS SETELAH DANA DITERIMA",
                dari_v=["SunaRi Beach Resort Selayar", "Jl. Poros Benteng – Appatana KM 14", "Desa Patikarya, Kep. Selayar, Sulsel", "+62 821-8903-3044"],
-               t_lunas="Kwitansi", no_lunas="No. Kwitansi", status="Status", paid="LUNAS", sub_lunas="Lunas · Pembayaran Diterima",
+               t_lunas="Invoice", no_lunas="No. Invoice", status="Status", paid="LUNAS", sub_lunas="Lunas · Pembayaran Diterima",
                r_total="TOTAL", r_paid="DIBAYAR", r_bal="SISA", d_lunas="Detail Pembayaran", thanks="Terima kasih telah menginap di SunaRi."),
     "en": dict(kepada="BILL TO:", dari="FROM:", desk="DESCRIPTION", harga="RATE / NIGHT", qty="QTY", malam="NIGHTS", kamar="ROOM",
                total="TOTAL", kategori="Category", tanggal="Date", mp="Payment Method", hormat="Sincerely,",
                scan="SCAN TO CHAT", scan2="SunaRi on WhatsApp<br>bookings &amp; enquiries", tc="Notes",
                foot="THANK YOU FOR STAYING WITH US",
                dari_v=["SunaRi Beach Resort Selayar", "Jl. Poros Benteng – Appatana KM 14", "Desa Patikarya, Kep. Selayar, South Sulawesi", "+62 821-8903-3044"],
-               t_lunas="Receipt", no_lunas="Receipt No.", status="Status", paid="PAID", sub_lunas="Paid in Full · Payment Received",
+               t_lunas="Invoice", no_lunas="Invoice No.", status="Status", paid="PAID", sub_lunas="Paid in Full · Payment Received",
                r_total="TOTAL", r_paid="PAID", r_bal="BALANCE DUE", d_lunas="Payment Details", thanks="Thank you for staying with us at SunaRi."),
 }
 
@@ -86,7 +86,7 @@ tr.tot td.r{font-size:15px;letter-spacing:.01em}
 .ttd b{display:block;font-size:13px;letter-spacing:.14em;color:#000}
 .ttd span{display:block;font-size:10px;letter-spacing:.1em;color:#555;margin-top:7px}
 
-.sub{font-family:'Playfair Display',serif;font-style:italic;font-size:20px;margin:28px 0 0}
+.sub{font-family:'Playfair Display',serif;font-style:italic;font-size:20px;margin:4px 0 6px}
 .stamp{display:inline-block;margin:6px 0 0 auto;border:2.5px solid #111;color:#111;padding:6px 18px 5px;font-weight:700;font-size:22px;letter-spacing:.3em;transform:rotate(-6deg)}
 .right{position:relative}.stampwrap{position:absolute;right:6px;bottom:56px}
 .lunas .ttd{margin-top:62px}
