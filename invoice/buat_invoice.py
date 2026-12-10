@@ -29,11 +29,11 @@ body{background:#fff;font-family:Montserrat,sans-serif;color:#000;-webkit-font-s
 
 /* pihak */
 .parties{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
-.pt{display:grid;grid-template-columns:92px 1fr;font-size:13px;line-height:1.7}
+.pt{display:grid;white-space:nowrap;grid-template-columns:92px 1fr;font-size:13px;line-height:1.7}
 .pt .k{font-weight:700;letter-spacing:.06em;font-size:11.5px;padding-top:2px;color:#000}
 .pt .v{color:#333}.pt .v div:first-child{color:#000;font-weight:600}
 .sep{width:280px;border-top:1px solid #222;margin:14px 0}
-.logo{width:236px;margin-right:-8px}
+.logo{width:276px;margin:56px -34px 0 0;flex-shrink:0}
 
 /* tabel */
 table{width:100%;border-collapse:collapse;margin-top:40px}
