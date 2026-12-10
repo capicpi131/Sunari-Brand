@@ -21,14 +21,14 @@ body{background:#fff;font-family:Montserrat,sans-serif;color:#000;-webkit-font-s
 .in{height:100%;border:1px solid #dcdcdc;padding:34px 58px 22px;display:flex;flex-direction:column}
 
 /* kepala */
-.head{display:flex;justify-content:space-between;align-items:flex-start;height:150px}
-.title{font-family:'Pinyon Script',cursive;font-size:132px;line-height:.9;color:#000;margin:-8px 0 0 -16px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;height:176px}
+.title{font-family:'Pinyon Script',cursive;font-size:132px;line-height:.9;color:#000;margin:34px 0 0 -16px}
 .meta{display:grid;grid-template-columns:auto auto;column-gap:18px;row-gap:10px;margin-top:22px;white-space:nowrap}
 .meta .k{font-family:'Playfair Display',serif;font-style:italic;font-size:11.5px;letter-spacing:.08em;color:#444;text-align:right;text-transform:uppercase}
 .meta .v{font-size:13.5px;letter-spacing:.06em;font-weight:600;color:#000;text-align:right}
 
 /* pihak */
-.parties{display:flex;justify-content:space-between;align-items:center;margin-top:30px}
+.parties{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
 .pt{display:grid;grid-template-columns:92px 1fr;font-size:13px;line-height:1.7}
 .pt .k{font-weight:700;letter-spacing:.06em;font-size:11.5px;padding-top:2px;color:#000}
 .pt .v{color:#333}.pt .v div:first-child{color:#000;font-weight:600}
