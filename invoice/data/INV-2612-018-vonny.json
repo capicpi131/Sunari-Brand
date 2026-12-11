@@ -1,0 +1,25 @@
+{
+  "kategori": "KAMAR",
+  "no": "INV-2612-018",
+  "tanggal": "11.12.2026",
+  "jatuh_tempo": "11.12.2026",
+  "kepada": "Vonny (2 pax)",
+  "detail_tamu": [
+    "Check-in: Selasa, 22 Des 2026 (14.00)",
+    "Check-out: Jumat, 25 Des 2026 (12.00)",
+    "3 malam · 2 dewasa · waktu WITA"
+  ],
+  "items": [
+    {
+      "nama": "VIP Standard Bungalow (Beach View)",
+      "ket": [
+        "1 unit · Rp 1.000.000 × 3 malam",
+        "Termasuk sarapan 2 orang"
+      ],
+      "harga": 1000000,
+      "qty": 3
+    }
+  ],
+  "dp_persen": 50,
+  "penandatangan": "SOFYANDI"
+}
