@@ -11,7 +11,7 @@ BAYAR = ["Transfer Bank: BRI", "No. Rek: 025701011852534", "A.N. A A Gede Eka Pu
 
 
 TEKS = {
-    "id": dict(kepada="KEPADA:", dari="DARI:", desk="DESKRIPSI", harga="HARGA SATUAN", qty="QTY", malam="MALAM", kamar="UNIT",
+    "id": dict(kepada="KEPADA:", dari="DARI:", desk="DESKRIPSI", harga="HARGA / MALAM", qty="QTY", malam="MALAM", kamar="UNIT",
                total="TOTAL", kategori="Kategori", tanggal="Tanggal", mp="Metode Pembayaran", hormat="Hormat kami,",
                scan="SCAN UNTUK CHAT", scan2="WhatsApp SunaRi<br>konfirmasi &amp; bukti transfer", tc="Ketentuan",
                foot="PEMBAYARAN DIANGGAP LUNAS SETELAH DANA DITERIMA",
@@ -175,7 +175,7 @@ def main(path):
     </div>
   </div>
   {tc}
-  <div class="foot"><span>{T["foot"]}</span><span>IG @SUNARIBEACHRESORTSELAYAR · WA +62 821-8903-3044</span></div>
+  <div class="foot"><span>{T["thanks"].upper() if lunas else T["foot"]}</span><span>IG @SUNARIBEACHRESORTSELAYAR · WA +62 821-8903-3044</span></div>
 </div></div></div></body></html>'''
     out = HERE / f"{pathlib.Path(path).stem}.html"; out.write_text(html)
     subprocess.run(["node", str(HERE / "render_invoice.js"), str(out)], check=True)

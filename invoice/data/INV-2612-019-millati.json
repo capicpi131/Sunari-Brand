@@ -1,0 +1,25 @@
+{
+  "jenis": "lunas",
+  "kategori": "KAMAR",
+  "no": "INV-2612-019",
+  "tanggal": "13.12.2026",
+  "kepada": "Millati Ma'sumah",
+  "detail_tamu": [
+    "Kemendikdasmen",
+    "Check-in: Jumat, 11 Des 2026 (14.00)",
+    "Check-out: Senin, 14 Des 2026 (12.00)",
+    "3 malam · waktu WITA"
+  ],
+  "items": [
+    {
+      "nama": "Standard Bungalow",
+      "ket": "1 unit · Rp 745.000 × 3 malam · 11–14 Des 2026",
+      "harga": 745000,
+      "kamar": 1,
+      "malam": 3
+    }
+  ],
+  "pembayaran": ["Pembayaran telah diterima penuh (lunas)."],
+  "catatan": ["Check-in pukul 14.00, check-out pukul 12.00 (WITA)."],
+  "penandatangan": "SOFYANDI"
+}
