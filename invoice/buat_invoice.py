@@ -69,6 +69,7 @@ td small{display:block;font-size:11px;color:#444;margin-top:5px;letter-spacing:.
 .rapat td{padding-top:13px;padding-bottom:13px}
 .padat .head{height:140px}.padat .pt{line-height:1.55}.padat .sep{margin:10px 0}.padat .mp h3{margin-bottom:6px}.padat .mp div{line-height:1.75}
 tr.disk td{padding:10px 4px}
+table.dsk th{font-size:9.5px;letter-spacing:.06em;padding-left:3px;padding-right:3px}table.dsk td{font-size:12.5px;padding-left:3px;padding-right:3px}table.dsk td b{font-weight:600}
 tr.disk em{font-style:normal;font-size:11px;color:#444;margin-left:8px}
 tr.tot td{vertical-align:middle;border-top:1.5px solid #222;border-bottom:1.5px solid #222;padding:13px 4px;font-weight:700;font-size:12px;letter-spacing:.1em}
 tr.tot td.r{font-size:15px;letter-spacing:.01em}
@@ -134,7 +135,17 @@ def main(path):
 
     ket = lambda i: "<br>".join(i["ket"]) if isinstance(i.get("ket"), list) else i.get("ket", "")
     lines = lambda xs: "".join(f"<div>{x}</div>" for x in xs)
-    if malam_mode:
+    tbl_cls = ""
+    if any("harga_asli" in i for i in d["items"]):  # kolom harga asli -> diskon -> harga diskon
+        tbl_cls = ' class="dsk"'
+        head = ('<th>DESKRIPSI</th><th class="r">HARGA ASLI</th><th class="r">DISKON</th><th class="r">HARGA DISKON</th>'
+                '<th class="c">MALAM</th><th class="r">TOTAL</th>')
+        rows = "".join(f'<tr><td>{i["nama"]}{f"<small>{ket(i)}</small>" if i.get("ket") else ""}</td>'
+                       f'<td class="r">{m(i["harga_asli"])}</td><td class="r">– {m(i["harga_asli"] - i["harga"])}</td>'
+                       f'<td class="r"><b>{m(i["harga"])}</b></td><td class="c">{i["malam"]}</td><td class="r">{m(sub(i))}</td></tr>'
+                       for i in d["items"])
+        span = 5
+    elif malam_mode:
         head = f'<th style="width:42%">{T["desk"]}</th><th class="r">{T["harga"]}</th><th class="c">{T["kamar"]}</th><th class="c">{T["malam"]}</th><th class="r">{T["total"] if not en else "AMOUNT"}</th>'
         rows = "".join(f'<tr><td>{i["nama"]}{f"<small>{ket(i)}</small>" if i.get("ket") else ""}</td><td class="r">{m(i["harga"])}</td><td class="c">{i.get("kamar", 1)}</td>'
                        f'<td class="c">{i["malam"]}</td><td class="r">{m(sub(i))}</td></tr>' for i in d["items"])
@@ -160,7 +171,7 @@ def main(path):
                    f'<div class="row b"><span>SISA (SAAT CHECK-IN)</span><span>{m(total - dp)}</span></div>')
     tc = f'<div class="tc"><h4>{T["tc"]}</h4><ol>{"".join(f"<li>{k.format(pct=pct)}</li>" for k in ketentuan)}</ol></div>' if ketentuan else '<div class="tc" style="border:0"></div>'
     html = f'''<!doctype html><html lang="{"en" if en else "id"}"><head><meta charset="utf-8">{FONTS}<style>{CSS}</style></head><body>
-<div class="pg{' lunas' if lunas else ''}{' rapat' if disk else ''}{' padat' if len(d['items']) + len(disk) >= 4 else ''}"><div class="frame"><div class="in">
+<div class="pg{' lunas' if lunas else ''}{' rapat' if disk or len(d['items']) >= 3 else ''}{' padat' if len(d['items']) + len(disk) >= 3 else ''}"><div class="frame"><div class="in">
   <div class="head"><div class="title{' sm' if quo else ''}">{judul}</div><div class="meta">{meta}</div></div>
   {f'<div class="sub">{d["subjudul"]}</div>' if d.get("subjudul") else ''}
   <div class="parties">
@@ -171,7 +182,7 @@ def main(path):
     </div>
     <div class="logobox"><img class="logo" src="assets/logo-hitam.png" alt="SunaRi Beach Resort Selayar"></div>
   </div>
-  <table>
+  <table{tbl_cls}>
     <thead><tr>{head}</tr></thead>
     <tbody>{rows}{diskon_row}<tr class="tot"><td colspan="{span}">{T["total"]}</td><td class="r">{m(total)}</td></tr></tbody>
   </table>

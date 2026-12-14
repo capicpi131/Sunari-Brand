@@ -12,28 +12,24 @@
   "items": [
     {
       "nama": "Standard Bungalow 01",
-      "harga": 900000,
+      "harga": 750000,
       "kamar": 1,
-      "malam": 2
+      "malam": 2,
+      "harga_asli": 900000
     },
     {
       "nama": "Standard Bungalow 02",
-      "harga": 900000,
+      "harga": 750000,
       "kamar": 1,
-      "malam": 2
+      "malam": 2,
+      "harga_asli": 900000
     },
     {
       "nama": "Superior Bungalow",
-      "harga": 1500000,
+      "harga": 950000,
       "kamar": 1,
-      "malam": 2
-    }
-  ],
-  "diskon": [
-    {
-      "nama": "Diskon",
-      "ket": "Standard Rp 150.000 × 2 unit × 2 malam · Superior Rp 550.000 × 2 malam",
-      "nilai": 1700000
+      "malam": 2,
+      "harga_asli": 1500000
     }
   ],
   "dp_persen": 50,
