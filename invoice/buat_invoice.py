@@ -69,7 +69,7 @@ td small{display:block;font-size:11px;color:#444;margin-top:5px;letter-spacing:.
 .rapat td{padding-top:13px;padding-bottom:13px}
 .padat .head{height:140px}.padat .pt{line-height:1.55}.padat .sep{margin:10px 0}.padat .mp h3{margin-bottom:6px}.padat .mp div{line-height:1.75}
 tr.disk td{padding:10px 4px}
-table.dsk th{font-size:9.5px;letter-spacing:.06em;padding-left:3px;padding-right:3px}table.dsk td{font-size:12.5px;padding-left:3px;padding-right:3px}table.dsk td b{font-weight:600}
+table.dsk{table-layout:fixed}table.dsk th{font-size:9.5px;letter-spacing:.06em;padding-left:4px;padding-right:4px}table.dsk td{font-size:12.5px;padding-left:4px;padding-right:4px}table.dsk td b{font-weight:600}table.dsk td small{font-size:10.5px}table.dsk td:nth-child(3){color:#555}table.dsk tr.tot td{font-size:11px}table.dsk tr.tot td.r{font-size:15px}
 tr.disk em{font-style:normal;font-size:11px;color:#444;margin-left:8px}
 tr.tot td{vertical-align:middle;border-top:1.5px solid #222;border-bottom:1.5px solid #222;padding:13px 4px;font-weight:700;font-size:12px;letter-spacing:.1em}
 tr.tot td.r{font-size:15px;letter-spacing:.01em}
@@ -138,8 +138,8 @@ def main(path):
     tbl_cls = ""
     if any("harga_asli" in i for i in d["items"]):  # kolom harga asli -> diskon -> harga diskon
         tbl_cls = ' class="dsk"'
-        head = ('<th>DESKRIPSI</th><th class="r">HARGA ASLI</th><th class="r">DISKON</th><th class="r">HARGA DISKON</th>'
-                '<th class="c">MALAM</th><th class="r">TOTAL</th>')
+        head = ('<th style="width:25%">DESKRIPSI</th><th class="r" style="width:15%">HARGA ASLI</th><th class="r" style="width:15%">DISKON</th>'
+                '<th class="r" style="width:17%">HARGA DISKON</th><th class="c" style="width:9%">MALAM</th><th class="r" style="width:19%">TOTAL</th>')
         rows = "".join(f'<tr><td>{i["nama"]}{f"<small>{ket(i)}</small>" if i.get("ket") else ""}</td>'
                        f'<td class="r">{m(i["harga_asli"])}</td><td class="r">– {m(i["harga_asli"] - i["harga"])}</td>'
                        f'<td class="r"><b>{m(i["harga"])}</b></td><td class="c">{i["malam"]}</td><td class="r">{m(sub(i))}</td></tr>'

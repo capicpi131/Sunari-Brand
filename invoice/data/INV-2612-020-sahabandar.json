@@ -7,7 +7,7 @@
   "detail_tamu": [
     "Check-in: Senin, 21 Des 2026 (14.00)",
     "Check-out: Rabu, 23 Des 2026 (12.00)",
-    "2 malam · 3 unit · waktu WITA"
+    "2 malam · 3 unit · termasuk sarapan"
   ],
   "items": [
     {
@@ -15,21 +15,24 @@
       "harga": 750000,
       "kamar": 1,
       "malam": 2,
-      "harga_asli": 900000
+      "harga_asli": 900000,
+      "ket": "1 unit · termasuk sarapan"
     },
     {
       "nama": "Standard Bungalow 02",
       "harga": 750000,
       "kamar": 1,
       "malam": 2,
-      "harga_asli": 900000
+      "harga_asli": 900000,
+      "ket": "1 unit · termasuk sarapan"
     },
     {
       "nama": "Superior Bungalow",
       "harga": 950000,
       "kamar": 1,
       "malam": 2,
-      "harga_asli": 1500000
+      "harga_asli": 1500000,
+      "ket": "1 unit · termasuk sarapan"
     }
   ],
   "dp_persen": 50,
