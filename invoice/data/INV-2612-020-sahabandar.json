@@ -1,0 +1,41 @@
+{
+  "kategori": "KAMAR",
+  "no": "INV-2612-020",
+  "tanggal": "14.12.2026",
+  "jatuh_tempo": "14.12.2026",
+  "kepada": "Sahabandar Makassar",
+  "detail_tamu": [
+    "Check-in: Senin, 21 Des 2026 (14.00)",
+    "Check-out: Rabu, 23 Des 2026 (12.00)",
+    "2 malam · 3 unit · waktu WITA"
+  ],
+  "items": [
+    {
+      "nama": "Standard Bungalow 01",
+      "harga": 900000,
+      "kamar": 1,
+      "malam": 2
+    },
+    {
+      "nama": "Standard Bungalow 02",
+      "harga": 900000,
+      "kamar": 1,
+      "malam": 2
+    },
+    {
+      "nama": "Superior Bungalow",
+      "harga": 1500000,
+      "kamar": 1,
+      "malam": 2
+    }
+  ],
+  "diskon": [
+    {
+      "nama": "Diskon",
+      "ket": "Standard Rp 150.000 × 2 unit × 2 malam · Superior Rp 550.000 × 2 malam",
+      "nilai": 1700000
+    }
+  ],
+  "dp_persen": 50,
+  "penandatangan": "SOFYANDI"
+}

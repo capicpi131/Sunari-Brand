@@ -66,6 +66,8 @@ td{padding:18px 4px;font-size:13.5px;color:#000;vertical-align:top;border-bottom
 td small{display:block;font-size:11px;color:#444;margin-top:5px;letter-spacing:.01em;line-height:1.6;white-space:nowrap}
 .r{text-align:right;white-space:nowrap}.c{text-align:center}
 .rapat table{margin-top:22px}.rapat .ttd{margin-top:32px}.rapat .bottom{margin-top:16px}.rapat .mp{padding-top:10px}.rapat .qr{margin-top:8px}.rapat .head{height:156px}
+.rapat td{padding-top:13px;padding-bottom:13px}
+.padat .head{height:140px}.padat .pt{line-height:1.55}.padat .sep{margin:10px 0}.padat .mp h3{margin-bottom:6px}.padat .mp div{line-height:1.75}
 tr.disk td{padding:10px 4px}
 tr.disk em{font-style:normal;font-size:11px;color:#444;margin-left:8px}
 tr.tot td{vertical-align:middle;border-top:1.5px solid #222;border-bottom:1.5px solid #222;padding:13px 4px;font-weight:700;font-size:12px;letter-spacing:.1em}
@@ -109,8 +111,9 @@ def main(path):
     jenis = d.get("jenis", "invoice"); quo = jenis == "penawaran"; lunas = jenis == "lunas"
     malam_mode = any("malam" in i for i in d["items"])
     sub = lambda i: i["harga"] * (i.get("kamar", 1) * i["malam"] if "malam" in i else i["qty"])
-    disk = d.get("diskon")  # {"nama": "...", "ket": "...", "nilai": 300000}
-    total = sum(sub(i) for i in d["items"]) - (disk["nilai"] if disk else 0)
+    disk = d.get("diskon") or []  # {"nama", "ket", "nilai"} atau daftar
+    disk = [disk] if isinstance(disk, dict) else disk
+    total = sum(sub(i) for i in d["items"]) - sum(x["nilai"] for x in disk)
     pct = d.get("dp_persen", 50); dp = round(total * pct / 100)
 
     if lunas:
@@ -133,17 +136,17 @@ def main(path):
     lines = lambda xs: "".join(f"<div>{x}</div>" for x in xs)
     if malam_mode:
         head = f'<th style="width:42%">{T["desk"]}</th><th class="r">{T["harga"]}</th><th class="c">{T["kamar"]}</th><th class="c">{T["malam"]}</th><th class="r">{T["total"] if not en else "AMOUNT"}</th>'
-        rows = "".join(f'<tr><td>{i["nama"]}<small>{ket(i)}</small></td><td class="r">{m(i["harga"])}</td><td class="c">{i.get("kamar", 1)}</td>'
+        rows = "".join(f'<tr><td>{i["nama"]}{f"<small>{ket(i)}</small>" if i.get("ket") else ""}</td><td class="r">{m(i["harga"])}</td><td class="c">{i.get("kamar", 1)}</td>'
                        f'<td class="c">{i["malam"]}</td><td class="r">{m(sub(i))}</td></tr>' for i in d["items"])
         span = 4
     else:
         head = f'<th style="width:50%">{T["desk"]}</th><th class="r">HARGA SATUAN</th><th class="c" style="width:12%">QTY</th><th class="r">TOTAL</th>'
-        rows = "".join(f'<tr><td>{i["nama"]}<small>{ket(i)}</small></td><td class="r">{m(i["harga"])}</td>'
+        rows = "".join(f'<tr><td>{i["nama"]}{f"<small>{ket(i)}</small>" if i.get("ket") else ""}</td><td class="r">{m(i["harga"])}</td>'
                        f'<td class="c">{i["qty"]}</td><td class="r">{m(sub(i))}</td></tr>' for i in d["items"])
         span = 3
 
-    diskon_row = (f'<tr class="disk"><td colspan="{span}">{disk["nama"]}<em>{disk.get("ket", "")}</em></td>'
-                  f'<td class="r">– {m(disk["nilai"])}</td></tr>') if disk else ""
+    diskon_row = "".join(f'<tr class="disk"><td colspan="{span}">{x["nama"]}<em>{x.get("ket", "")}</em></td>'
+                         f'<td class="r">– {m(x["nilai"])}</td></tr>' for x in disk)
     qr = f'<section class="qr"><img src="assets/qr-whatsapp.png" alt="QR WhatsApp"><p><b>{T["scan"]}</b>{T["scan2"]}</p></section>'
     if lunas:
         kiri = f'<div class="mp"><h3>{T["d_lunas"]}</h3><div class="note">{"<br>".join(d.get("pembayaran", []))}<br>{T["thanks"]}</div>{qr}</div>'
@@ -157,7 +160,7 @@ def main(path):
                    f'<div class="row b"><span>SISA (SAAT CHECK-IN)</span><span>{m(total - dp)}</span></div>')
     tc = f'<div class="tc"><h4>{T["tc"]}</h4><ol>{"".join(f"<li>{k.format(pct=pct)}</li>" for k in ketentuan)}</ol></div>' if ketentuan else '<div class="tc" style="border:0"></div>'
     html = f'''<!doctype html><html lang="{"en" if en else "id"}"><head><meta charset="utf-8">{FONTS}<style>{CSS}</style></head><body>
-<div class="pg{' lunas' if lunas else ''}{' rapat' if disk else ''}"><div class="frame"><div class="in">
+<div class="pg{' lunas' if lunas else ''}{' rapat' if disk else ''}{' padat' if len(d['items']) + len(disk) >= 4 else ''}"><div class="frame"><div class="in">
   <div class="head"><div class="title{' sm' if quo else ''}">{judul}</div><div class="meta">{meta}</div></div>
   {f'<div class="sub">{d["subjudul"]}</div>' if d.get("subjudul") else ''}
   <div class="parties">
