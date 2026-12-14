@@ -130,6 +130,10 @@ def main(path):
     elif quo:
         ketentuan = [f"Penawaran berlaku hingga {d['berlaku_hingga']} dan bergantung pada ketersediaan kamar.",
                      "Pemesanan terkonfirmasi setelah DP {pct}% diterima sebagai tanda jadi."] + KETENTUAN[1:]
+    elif pct == 0:  # tanpa DP: tagih pelunasan penuh
+        ketentuan = ["Tagihan dilunasi penuh paling lambat tanggal jatuh tempo.",
+                     "Pembayaran tidak dapat dikembalikan (non-refundable), tetapi dapat dijadwalkan ulang (reschedule).",
+                     "Mohon kirim bukti transfer melalui WhatsApp untuk konfirmasi."]
     else:
         ketentuan = KETENTUAN
 
@@ -164,6 +168,11 @@ def main(path):
         ringkas = (f'<div class="row"><span>{T["r_total"]}</span><span>{m(total)}</span></div>'
                    f'<div class="row"><span>{T["r_paid"]}</span><span>{m(total)}</span></div>'
                    f'<div class="row b"><span>{T["r_bal"]}</span><span>{m(0)}</span></div>')
+    elif pct == 0:
+        kiri = f'<div class="mp"><h3>{T["mp"]}</h3>{lines(BAYAR)}{qr}</div>'
+        ringkas = (f'<div class="row"><span>TOTAL TAGIHAN</span><span>{m(total)}</span></div>'
+                   f'<div class="row"><span>SUDAH DIBAYAR</span><span>{m(0)}</span></div>'
+                   f'<div class="row b"><span>TOTAL PELUNASAN</span><span>{m(total)}</span></div>')
     else:
         kiri = f'<div class="mp"><h3>{T["mp"]}</h3>{lines(BAYAR)}{qr}</div>'
         ringkas = (f'<div class="row"><span>{"TOTAL PENAWARAN" if quo else "TOTAL TAGIHAN"}</span><span>{m(total)}</span></div>'

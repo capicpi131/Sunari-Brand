@@ -13,6 +13,6 @@
     {"nama": "Standard Bungalow 01", "ket": "1 unit", "harga": 700000, "kamar": 1, "malam": 2},
     {"nama": "Standard Bungalow 02", "ket": "1 unit", "harga": 700000, "kamar": 1, "malam": 2}
   ],
-  "dp_persen": 50,
+  "dp_persen": 0,
   "penandatangan": "SOFYANDI"
 }
