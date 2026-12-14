@@ -45,7 +45,7 @@ body{background:#fff;font-family:Montserrat,sans-serif;color:#000;-webkit-font-s
 /* kepala */
 .head{display:flex;justify-content:space-between;align-items:flex-start;height:168px}
 .title{font-family:'Pinyon Script',cursive;font-size:132px;line-height:.9;color:#000;margin:34px 0 0 -16px}
-.title.sm{font-size:86px;margin-top:56px}
+.title.sm{font-size:86px;margin-top:56px}.title.pro{font-size:54px;margin-top:74px;white-space:nowrap}
 .meta{display:grid;grid-template-columns:auto auto;column-gap:18px;row-gap:10px;margin-top:22px;white-space:nowrap}
 .meta .k{font-family:'Playfair Display',serif;font-style:italic;font-size:11.5px;letter-spacing:.08em;color:#444;text-align:right;text-transform:uppercase}
 .meta .v{font-size:13.5px;letter-spacing:.06em;font-weight:600;color:#000;text-align:right}
@@ -109,7 +109,7 @@ FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&fam
 def main(path):
     d = json.loads(pathlib.Path(path).read_text())
     en = d.get("bahasa") == "en"; T = TEKS["en" if en else "id"]; m = lambda n: uang(n, en)
-    jenis = d.get("jenis", "invoice"); quo = jenis == "penawaran"; lunas = jenis == "lunas"
+    jenis = d.get("jenis", "invoice"); quo = jenis == "penawaran"; pro = jenis == "proforma"; lunas = jenis == "lunas"
     malam_mode = any("malam" in i for i in d["items"])
     sub = lambda i: i["harga"] * (i.get("kamar", 1) * i["malam"] if "malam" in i else i["qty"])
     disk = d.get("diskon") or []  # {"nama", "ket", "nilai"} atau daftar
@@ -120,9 +120,9 @@ def main(path):
     if lunas:
         judul, info = T["t_lunas"], [(T["kategori"], d["kategori"]), (T["no_lunas"], d["no"]), (T["tanggal"], d["tanggal"]), (T["status"], T["paid"])]
     else:
-        judul = "Penawaran" if quo else "Invoice"
+        judul = "Penawaran" if quo else "Proforma Invoice" if pro else "Invoice"
         tempo = ("Berlaku Hingga", d["berlaku_hingga"]) if quo else ("Jatuh Tempo", d["jatuh_tempo"])
-        info = [(T["kategori"], d["kategori"]), (f"No. {judul}", d["no"]), (T["tanggal"], d["tanggal"]), tempo]
+        info = [(T["kategori"], d["kategori"]), (f"No. {judul.split()[0]}", d["no"]), (T["tanggal"], d["tanggal"]), tempo]
     meta = "".join(f'<div class="k">{k}</div><div class="v">{v}</div>' for k, v in info)
 
     if lunas:
@@ -181,11 +181,11 @@ def main(path):
     tc = f'<div class="tc"><h4>{T["tc"]}</h4><ol>{"".join(f"<li>{k.format(pct=pct)}</li>" for k in ketentuan)}</ol></div>' if ketentuan else '<div class="tc" style="border:0"></div>'
     html = f'''<!doctype html><html lang="{"en" if en else "id"}"><head><meta charset="utf-8">{FONTS}<style>{CSS}</style></head><body>
 <div class="pg{' lunas' if lunas else ''}{' rapat' if disk or len(d['items']) >= 2 else ''}{' padat' if len(d['items']) + len(disk) >= 3 else ''}"><div class="frame"><div class="in">
-  <div class="head"><div class="title{' sm' if quo else ''}">{judul}</div><div class="meta">{meta}</div></div>
+  <div class="head"><div class="title{' sm' if quo else ' pro' if pro else ''}">{judul}</div><div class="meta">{meta}</div></div>
   {f'<div class="sub">{d["subjudul"]}</div>' if d.get("subjudul") else ''}
   <div class="parties">
     <div>
-      <div class="pt"><div class="k">{T["kepada"]}</div><div class="v">{lines([d["kepada"], *d["detail_tamu"]])}</div></div>
+      <div class="pt"><div class="k">{T["kepada"] if d.get("kepada") else "DETAIL:"}</div><div class="v">{lines([*([d["kepada"]] if d.get("kepada") else []), *d["detail_tamu"]])}</div></div>
       <div class="sep"></div>
       <div class="pt"><div class="k">{T["dari"]}</div><div class="v">{lines(T["dari_v"])}</div></div>
     </div>

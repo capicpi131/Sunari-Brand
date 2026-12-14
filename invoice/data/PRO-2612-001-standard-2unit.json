@@ -1,0 +1,19 @@
+{
+  "jenis": "proforma",
+  "kategori": "KAMAR",
+  "no": "PRO-2612-001",
+  "tanggal": "14.12.2026",
+  "jatuh_tempo": "18.12.2026",
+  "detail_tamu": [
+    "Standard Bungalow · 2 unit · 4 orang",
+    "Check-in: Jumat, 18 Des 2026 (14.00)",
+    "Check-out: Minggu, 20 Des 2026 (12.00)",
+    "2 malam · termasuk sarapan"
+  ],
+  "items": [
+    {"nama": "Standard Bungalow 01", "ket": "2 orang · termasuk sarapan", "harga": 900000, "kamar": 1, "malam": 2},
+    {"nama": "Standard Bungalow 02", "ket": "2 orang · termasuk sarapan", "harga": 900000, "kamar": 1, "malam": 2}
+  ],
+  "dp_persen": 50,
+  "penandatangan": "SOFYANDI"
+}
