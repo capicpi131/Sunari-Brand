@@ -11,23 +11,23 @@
   ],
   "items": [
     {
-      "nama": "Standard Bungalow 01",
-      "harga": 750000,
+      "nama": "Superior Bungalow 01",
+      "harga": 900000,
       "kamar": 1,
       "malam": 2,
-      "harga_asli": 900000,
+      "harga_asli": 1500000,
       "ket": "1 unit · termasuk sarapan"
     },
     {
-      "nama": "Standard Bungalow 02",
-      "harga": 750000,
+      "nama": "Superior Bungalow 02",
+      "harga": 900000,
       "kamar": 1,
       "malam": 2,
-      "harga_asli": 900000,
+      "harga_asli": 1500000,
       "ket": "1 unit · termasuk sarapan"
     },
     {
-      "nama": "Superior Bungalow",
+      "nama": "Superior Bungalow 03",
       "harga": 900000,
       "kamar": 1,
       "malam": 2,
