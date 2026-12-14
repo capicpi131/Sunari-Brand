@@ -171,7 +171,7 @@ def main(path):
                    f'<div class="row b"><span>SISA (SAAT CHECK-IN)</span><span>{m(total - dp)}</span></div>')
     tc = f'<div class="tc"><h4>{T["tc"]}</h4><ol>{"".join(f"<li>{k.format(pct=pct)}</li>" for k in ketentuan)}</ol></div>' if ketentuan else '<div class="tc" style="border:0"></div>'
     html = f'''<!doctype html><html lang="{"en" if en else "id"}"><head><meta charset="utf-8">{FONTS}<style>{CSS}</style></head><body>
-<div class="pg{' lunas' if lunas else ''}{' rapat' if disk or len(d['items']) >= 3 else ''}{' padat' if len(d['items']) + len(disk) >= 3 else ''}"><div class="frame"><div class="in">
+<div class="pg{' lunas' if lunas else ''}{' rapat' if disk or len(d['items']) >= 2 else ''}{' padat' if len(d['items']) + len(disk) >= 3 else ''}"><div class="frame"><div class="in">
   <div class="head"><div class="title{' sm' if quo else ''}">{judul}</div><div class="meta">{meta}</div></div>
   {f'<div class="sub">{d["subjudul"]}</div>' if d.get("subjudul") else ''}
   <div class="parties">
