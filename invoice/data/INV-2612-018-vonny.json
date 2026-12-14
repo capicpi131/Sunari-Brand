@@ -21,5 +21,10 @@
     }
   ],
   "dp_persen": 50,
-  "penandatangan": "SOFYANDI"
+  "penandatangan": "SOFYANDI",
+  "diskon": {
+    "nama": "Diskon",
+    "ket": "Rp 100.000 × 3 malam",
+    "nilai": 300000
+  }
 }
