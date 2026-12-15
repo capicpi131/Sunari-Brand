@@ -1,0 +1,23 @@
+{
+  "kategori": "KAMAR",
+  "no": "INV-2612-022",
+  "tanggal": "15.12.2026",
+  "jatuh_tempo": "16.12.2026",
+  "kepada": "ESMI JUITA",
+  "detail_tamu": [
+    "Check-in: Senin, 14 Des 2026 (14.00)",
+    "Check-out: Rabu, 16 Des 2026 (12.00)",
+    "2 malam · 1 unit"
+  ],
+  "items": [
+    {
+      "nama": "Standard Bungalow",
+      "ket": "1 unit · Rp 700.000 × 2 malam",
+      "harga": 700000,
+      "kamar": 1,
+      "malam": 2
+    }
+  ],
+  "dp_persen": 0,
+  "penandatangan": "SOFYANDI"
+}
