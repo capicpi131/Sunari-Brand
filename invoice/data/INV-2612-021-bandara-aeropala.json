@@ -1,8 +1,8 @@
 {
   "kategori": "KAMAR",
   "no": "INV-2612-021",
-  "tanggal": "14.12.2026",
-  "jatuh_tempo": "14.12.2026",
+  "tanggal": "15.12.2026",
+  "jatuh_tempo": "16.12.2026",
   "kepada": "Bandara H. Aroeppala Selayar",
   "detail_tamu": [
     "Check-in: Senin, 14 Des 2026 (14.00)",
@@ -10,8 +10,13 @@
     "2 malam · 2 unit"
   ],
   "items": [
-    {"nama": "Standard Bungalow 01", "ket": "1 unit", "harga": 700000, "kamar": 1, "malam": 2},
-    {"nama": "Standard Bungalow 02", "ket": "1 unit", "harga": 700000, "kamar": 1, "malam": 2}
+    {
+      "nama": "Standard Bungalow",
+      "ket": "Rp 700.000 per unit per malam",
+      "harga": 700000,
+      "kamar": 2,
+      "malam": 2
+    }
   ],
   "dp_persen": 0,
   "penandatangan": "SOFYANDI"
