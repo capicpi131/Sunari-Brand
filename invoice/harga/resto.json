@@ -1,0 +1,189 @@
+{
+  "nama": "Bajoy Beach Resto",
+  "buka": "09.00 WITA",
+  "tutup": "21.00 WITA",
+  "kategori": {
+    "Makanan": [
+      {
+        "nama": "Nasi Goreng Sunari",
+        "harga": 45000
+      },
+      {
+        "nama": "Nasi Goreng Seafood",
+        "harga": 45000
+      },
+      {
+        "nama": "Nasi Goreng Egois",
+        "harga": 45000
+      },
+      {
+        "nama": "Nasi Goreng Kampung",
+        "harga": 45000
+      },
+      {
+        "nama": "Ayam Lalapan",
+        "harga": 50000
+      },
+      {
+        "nama": "Ayam Bakar",
+        "harga": 50000
+      },
+      {
+        "nama": "Sandwich Daging Sapi",
+        "harga": 30000
+      },
+      {
+        "nama": "Sandwich Daging Sapi D.",
+        "harga": 40000
+      },
+      {
+        "nama": "Sandwich Telur",
+        "harga": 25000
+      },
+      {
+        "nama": "Sandwich Telur D.",
+        "harga": 35000
+      },
+      {
+        "nama": "Indomie Goreng",
+        "harga": 20000
+      },
+      {
+        "nama": "Indomie Kuah",
+        "harga": 20000
+      }
+    ],
+    "Camilan": [
+      {
+        "nama": "Kentang Goreng",
+        "harga": 25000
+      },
+      {
+        "nama": "Roti Bakar",
+        "harga": 25000
+      },
+      {
+        "nama": "Banana Roll",
+        "harga": 25000
+      },
+      {
+        "nama": "Ubi Goreng",
+        "harga": 25000
+      },
+      {
+        "nama": "Pisang Goreng",
+        "harga": 25000
+      }
+    ],
+    "Minuman": [
+      {
+        "nama": "Cokelat M.S",
+        "harga": 25000
+      },
+      {
+        "nama": "Oreo M.S",
+        "harga": 25000
+      },
+      {
+        "nama": "Punch Jeruk",
+        "harga": 25000
+      },
+      {
+        "nama": "Semangka L.M",
+        "harga": 25000
+      },
+      {
+        "nama": "Teh Hijau",
+        "harga": 25000
+      },
+      {
+        "nama": "Teh Panas",
+        "harga": 10000
+      },
+      {
+        "nama": "Es Teh",
+        "harga": 20000
+      },
+      {
+        "nama": "Kopi Hitam",
+        "harga": 20000
+      },
+      {
+        "nama": "Kopi Susu",
+        "harga": 20000
+      },
+      {
+        "nama": "Teh Susu",
+        "harga": 25000
+      },
+      {
+        "nama": "Kelapa Muda",
+        "harga": 25000
+      },
+      {
+        "nama": "Saronso",
+        "harga": 25000
+      }
+    ],
+    "Minuman Ringan": [
+      {
+        "nama": "Coke",
+        "harga": 15000
+      },
+      {
+        "nama": "Fanta",
+        "harga": 15000
+      },
+      {
+        "nama": "Sprite",
+        "harga": 15000
+      },
+      {
+        "nama": "Fresh Tea",
+        "harga": 15000
+      },
+      {
+        "nama": "Pulpy",
+        "harga": 15000
+      },
+      {
+        "nama": "Air Mineral",
+        "harga": 10000
+      }
+    ],
+    "Jus Buah": [
+      {
+        "nama": "Jus Alpukat",
+        "harga": 25000
+      },
+      {
+        "nama": "Jus Semangka",
+        "harga": 25000
+      },
+      {
+        "nama": "Jus Melon",
+        "harga": 25000
+      },
+      {
+        "nama": "Jus Mangga",
+        "harga": 25000
+      },
+      {
+        "nama": "Jus Buah Naga",
+        "harga": 25000
+      },
+      {
+        "nama": "Jus Sirsak",
+        "harga": 25000
+      },
+      {
+        "nama": "Jus Apel",
+        "harga": 25000
+      },
+      {
+        "nama": "Jus Jeruk",
+        "harga": 25000
+      }
+    ]
+  }
+}
