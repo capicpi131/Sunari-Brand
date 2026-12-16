@@ -6,8 +6,7 @@
   "kepada": "Wonderful Selayar",
   "detail_tamu": [
     "Batch 1 · 38 orang",
-    "Check-in: Rabu, 16 Des 2026 (14.00)",
-    "Check-out: Jumat, 18 Des 2026 (12.00)"
+    "Check-in 16 Des – Check-out 18 Des 2026"
   ],
   "dari": [
     "SunaRi Beach Resort Selayar",
@@ -26,6 +25,13 @@
       "harga": 800000,
       "kamar": 14,
       "malam": 2,
+      "grup": "KAMAR"
+    },
+    {
+      "nama": "Kamar Crew",
+      "harga": 500000,
+      "kamar": 1,
+      "malam": 1,
       "grup": "KAMAR"
     },
     {
