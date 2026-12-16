@@ -69,17 +69,17 @@ td small{display:block;font-size:11px;color:#444;margin-top:5px;letter-spacing:.
 .rapat td{padding-top:13px;padding-bottom:13px}
 .padat .head{height:140px}.padat .pt{line-height:1.55}.padat .sep{margin:10px 0}.padat .mp h3{margin-bottom:6px}.padat .mp div{line-height:1.75}
 tr.disk td{padding:10px 4px}
-table.mix tr.subt td{padding:7px 4px;font-size:10.5px;font-weight:700;letter-spacing:.1em;border-bottom:1px solid #bbb;background:#f6f6f6}table.mix tr.subt td.r{font-size:12.5px;letter-spacing:.02em}
+table.mix tr.subt td{padding:6px 4px;font-size:10.5px;font-weight:700;letter-spacing:.1em;border-bottom:1px solid #bbb;background:#f6f6f6}table.mix tr.subt td.r{font-size:12.5px;letter-spacing:.02em}
 table.mix tr.grp td{padding:12px 4px 5px;font-size:10px;font-weight:700;letter-spacing:.14em;color:#555;border-bottom:1px solid #ccc}
-table.mix tr.menu td{padding-top:4px;padding-bottom:4px;font-size:12.5px}
-.mix-pg .head{height:118px}.mix-pg .title{font-size:104px;margin-top:18px}.mix-pg .logo{max-width:200px}.mix-pg .parties{margin-top:4px}
+table.mix tr.menu td{padding-top:3px;padding-bottom:3px;font-size:12.5px}
+.mix-pg .head{height:108px}.mix-pg .title{font-size:104px;margin-top:18px}.mix-pg .logo{max-width:200px}.mix-pg .parties{margin-top:4px}
 .mix-pg .pt{line-height:1.4;font-size:12.5px}.mix-pg th{padding-top:9px;padding-bottom:9px}.mix-pg tr.tot td{padding-top:10px;padding-bottom:10px}.mix-pg .sep{margin:8px 0}.mix-pg table{margin-top:14px}.mix-pg .ttd{margin-top:18px}.mix-pg .bottom{margin-top:6px}
 .banyak td{padding-top:9px;padding-bottom:9px}.banyak .head{height:128px}.banyak .mp div{line-height:1.6}.banyak .mp h3{margin-bottom:6px}.banyak .mp{padding-top:4px}.banyak .qr{margin-top:8px}.banyak .ttd{margin-top:26px}.banyak .title{font-size:116px;margin-top:22px}.banyak td:first-child{white-space:nowrap}.banyak td small{display:inline;margin:0 0 0 10px;font-size:10.5px;color:#666}
 table.mix tr.menu td:first-child{white-space:nowrap}table.mix tr.menu small{display:inline;margin:0 0 0 8px;font-size:10.5px;color:#666}
 .mix-pg td{padding-top:8px;padding-bottom:8px}table.mix tr.grp td{padding-top:8px;padding-bottom:4px}
 .mix-pg .mp{padding-top:4px}.mix-pg .mp h3{font-size:18px;margin-bottom:4px}.mix-pg .mp div{line-height:1.6;font-size:11px}
 .mix-pg .qr{margin-top:6px}.mix-pg .qr img{width:66px;height:66px}.mix-pg .row{padding:2px 0}.mix-pg .hormat{margin-top:8px}
-.mix-pg .tc{margin-bottom:8px;padding-top:7px}.mix-pg .tc li{line-height:1.5}
+.mix-pg .tc{margin-bottom:6px;padding-top:7px}.mix-pg .tc li{line-height:1.5}
 table.dsk{table-layout:fixed}table.dsk th{font-size:9.5px;letter-spacing:.06em;padding-left:4px;padding-right:4px}table.dsk td{font-size:12.5px;padding-left:4px;padding-right:4px}table.dsk td b{font-weight:600}table.dsk td small{font-size:10.5px}table.dsk td:nth-child(3){color:#555}table.dsk tr.tot td{font-size:11px}table.dsk tr.tot td.r{font-size:15px}
 tr.disk em{font-style:normal;font-size:11px;color:#444;margin-left:8px}
 tr.tot td{vertical-align:middle;border-top:1.5px solid #222;border-bottom:1.5px solid #222;padding:13px 4px;font-weight:700;font-size:12px;letter-spacing:.1em}

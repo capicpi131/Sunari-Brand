@@ -50,7 +50,14 @@
       "grup": "RESTO & LAINNYA"
     },
     {
-      "nama": "Peralatan / Perlengkapan Makan",
+      "nama": "Perlengkapan / Peralatan Makan Siang",
+      "ket": "16 Des",
+      "harga": 150000,
+      "qty": 1,
+      "grup": "RESTO & LAINNYA"
+    },
+    {
+      "nama": "Perlengkapan / Peralatan Makan Malam",
       "ket": "16 Des",
       "harga": 150000,
       "qty": 1,
