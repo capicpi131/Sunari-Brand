@@ -28,8 +28,7 @@
       "nama": "Ayam Lalapan",
       "harga": 50000,
       "qty": 3,
-      "grup": "RESTO · BAJOY BEACH RESTO",
-      "ket": "Ayam goreng & lalapan"
+      "grup": "RESTO · BAJOY BEACH RESTO"
     },
     {
       "nama": "Ayam Bakar",
@@ -41,8 +40,7 @@
       "nama": "Kentang Goreng",
       "harga": 25000,
       "qty": 2,
-      "grup": "RESTO · BAJOY BEACH RESTO",
-      "ket": "French fries"
+      "grup": "RESTO · BAJOY BEACH RESTO"
     },
     {
       "nama": "Pisang Goreng",
@@ -66,8 +64,7 @@
       "nama": "Jus Semangka",
       "harga": 25000,
       "qty": 2,
-      "grup": "RESTO · BAJOY BEACH RESTO",
-      "ket": "Watermelon"
+      "grup": "RESTO · BAJOY BEACH RESTO"
     },
     {
       "nama": "Jus Jeruk",
