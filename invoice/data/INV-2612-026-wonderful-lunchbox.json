@@ -1,5 +1,5 @@
 {
-  "kategori": "RESTO",
+  "kategori": "RESTO & LAINNYA",
   "no": "INV-2612-026",
   "tanggal": "16.12.2026",
   "jatuh_tempo": "16.12.2026",
@@ -33,6 +33,18 @@
       "ket": "16 Des 2026 · Bajoy Beach Resto",
       "harga": 30000,
       "qty": 38
+    },
+    {
+      "nama": "Peralatan / Perlengkapan Makan",
+      "ket": "16 Des 2026",
+      "harga": 150000,
+      "qty": 1
+    },
+    {
+      "nama": "Api Unggun",
+      "ket": "16 Des 2026",
+      "harga": 150000,
+      "qty": 1
     }
   ],
   "dp_persen": 0,
