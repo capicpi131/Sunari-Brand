@@ -1,0 +1,32 @@
+{
+  "kategori": "KAMAR",
+  "no": "INV-2612-027",
+  "tanggal": "16.12.2026",
+  "jatuh_tempo": "18.12.2026",
+  "detail_tamu": [
+    "Check-in: Jumat, 18 Des 2026 (14.00)",
+    "Check-out: Minggu, 20 Des 2026 (12.00)",
+    "2 malam · 2 unit · 4 orang · termasuk sarapan"
+  ],
+  "items": [
+    {
+      "nama": "Standard Bungalow 01",
+      "ket": "2 orang · termasuk sarapan",
+      "harga": 900000,
+      "kamar": 1,
+      "malam": 2
+    },
+    {
+      "nama": "Standard Bungalow 02",
+      "ket": "2 orang · termasuk sarapan",
+      "harga": 900000,
+      "kamar": 1,
+      "malam": 2
+    }
+  ],
+  "dp_persen": 0,
+  "penandatangan": "SOFYANDI",
+  "kepada": "Asuransi Etiqa",
+  "dibayar": 1800000,
+  "dibayar_label": "DP 50% (SUDAH DIBAYAR)"
+}
