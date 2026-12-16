@@ -65,5 +65,8 @@
     }
   ],
   "dp_persen": 0,
-  "penandatangan": "SOFYANDI"
+  "penandatangan": "SOFYANDI",
+  "subtotal_grup": true,
+  "dibayar": 6720000,
+  "dibayar_label": "DP 30% (SUDAH DIBAYAR)"
 }

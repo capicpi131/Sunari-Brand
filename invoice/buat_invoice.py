@@ -69,6 +69,7 @@ td small{display:block;font-size:11px;color:#444;margin-top:5px;letter-spacing:.
 .rapat td{padding-top:13px;padding-bottom:13px}
 .padat .head{height:140px}.padat .pt{line-height:1.55}.padat .sep{margin:10px 0}.padat .mp h3{margin-bottom:6px}.padat .mp div{line-height:1.75}
 tr.disk td{padding:10px 4px}
+table.mix tr.subt td{padding:7px 4px;font-size:10.5px;font-weight:700;letter-spacing:.1em;border-bottom:1px solid #bbb;background:#f6f6f6}table.mix tr.subt td.r{font-size:12.5px;letter-spacing:.02em}
 table.mix tr.grp td{padding:12px 4px 5px;font-size:10px;font-weight:700;letter-spacing:.14em;color:#555;border-bottom:1px solid #ccc}
 table.mix tr.menu td{padding-top:4px;padding-bottom:4px;font-size:12.5px}
 .mix-pg .head{height:118px}.mix-pg .title{font-size:104px;margin-top:18px}.mix-pg .logo{max-width:200px}.mix-pg .parties{margin-top:4px}
@@ -164,12 +165,17 @@ def main(path):
         head = (f'<th style="width:44%">{T["desk"]}</th><th class="r">HARGA</th><th class="c">QTY</th>'
                 f'<th class="c">{T["malam"]}</th><th class="r">{T["total"]}</th>')
         rows, grp = "", None
+        grup_total = {}
+        for i in d["items"]:
+            if i.get("grup"): grup_total[i["grup"]] = grup_total.get(i["grup"], 0) + sub(i)
+        subt = lambda g: f'<tr class="subt"><td colspan="4">SUBTOTAL {g}</td><td class="r">{m(grup_total[g])}</td></tr>' if d.get("subtotal_grup") and g else ""
         for i in d["items"]:
             if i.get("grup") and i["grup"] != grp:
-                grp = i["grup"]; rows += f'<tr class="grp"><td colspan="5">{grp}</td></tr>'
+                rows += subt(grp); grp = i["grup"]; rows += f'<tr class="grp"><td colspan="5">{grp}</td></tr>'
             q = i.get("kamar", 1) if "malam" in i else i["qty"]
             rows += (f'<tr{"" if "malam" in i else " class=\"menu\""}><td>{i["nama"]}{f"<small>{ket(i)}</small>" if i.get("ket") else ""}</td>'
                      f'<td class="r">{m(i["harga"])}</td><td class="c">{q}</td><td class="c">{i.get("malam", "–")}</td><td class="r">{m(sub(i))}</td></tr>')
+        rows += subt(grp)
         span = 4
     elif malam_mode:
         head = f'<th style="width:42%">{T["desk"]}</th><th class="r">{T["harga"]}</th><th class="c">{T["kamar"]}</th><th class="c">{T["malam"]}</th><th class="r">{T["total"] if not en else "AMOUNT"}</th>'
@@ -192,9 +198,10 @@ def main(path):
                    f'<div class="row b"><span>{T["r_bal"]}</span><span>{m(0)}</span></div>')
     elif pct == 0:
         kiri = f'<div class="mp"><h3>{T["mp"]}</h3>{lines(BAYAR)}{qr}</div>'
+        bayar = d.get("dibayar", 0)
         ringkas = (f'<div class="row"><span>TOTAL TAGIHAN</span><span>{m(total)}</span></div>'
-                   f'<div class="row"><span>SUDAH DIBAYAR</span><span>{m(0)}</span></div>'
-                   f'<div class="row b"><span>TOTAL PELUNASAN</span><span>{m(total)}</span></div>')
+                   f'<div class="row"><span>{d.get("dibayar_label", "SUDAH DIBAYAR")}</span><span>{"– " if bayar else ""}{m(bayar)}</span></div>'
+                   f'<div class="row b"><span>TOTAL PELUNASAN</span><span>{m(total - bayar)}</span></div>')
     else:
         kiri = f'<div class="mp"><h3>{T["mp"]}</h3>{lines(BAYAR)}{qr}</div>'
         ringkas = (f'<div class="row"><span>{"TOTAL PENAWARAN" if quo else "TOTAL TAGIHAN"}</span><span>{m(total)}</span></div>'
@@ -230,7 +237,7 @@ def main(path):
 </div></div></div></body></html>'''
     out = HERE / f"{pathlib.Path(path).stem}.html"; out.write_text(html)
     subprocess.run(["node", str(HERE / "render_invoice.js"), str(out)], check=True)
-    print("total", m(total), "| dp", m(dp), "| sisa", m(total - dp))
+    print("total", m(total), "| dp", m(dp), "| dibayar", m(d.get("dibayar", 0)))
 
 
 if __name__ == "__main__":
