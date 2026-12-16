@@ -74,7 +74,7 @@ table.mix tr.grp td{padding:12px 4px 5px;font-size:10px;font-weight:700;letter-s
 table.mix tr.menu td{padding-top:3px;padding-bottom:3px;font-size:12.5px}
 .mix-pg .head{height:108px}.mix-pg .title{font-size:104px;margin-top:18px}.mix-pg .logo{max-width:200px}.mix-pg .parties{margin-top:4px}
 .mix-pg .pt{line-height:1.4;font-size:12.5px}.mix-pg th{padding-top:9px;padding-bottom:9px}.mix-pg tr.tot td{padding-top:10px;padding-bottom:10px}.mix-pg .sep{margin:8px 0}.mix-pg table{margin-top:14px}.mix-pg .ttd{margin-top:14px}.mix-pg .bottom{margin-top:6px}
-.banyak td{padding-top:9px;padding-bottom:9px}.banyak .head{height:128px}.banyak .mp div{line-height:1.6}.banyak .mp h3{margin-bottom:6px}.banyak .mp{padding-top:4px}.banyak .qr{margin-top:8px}.banyak .ttd{margin-top:26px}.banyak .title{font-size:116px;margin-top:22px}.banyak td:first-child{white-space:nowrap}.banyak td small{display:inline;margin:0 0 0 10px;font-size:10.5px;color:#666}
+.banyak td{padding-top:8px;padding-bottom:8px}.banyak .head{height:128px}.banyak .mp div{line-height:1.6}.banyak .mp h3{margin-bottom:6px}.banyak .mp{padding-top:4px}.banyak .qr{margin-top:8px}.banyak .ttd{margin-top:26px}.banyak .title{font-size:116px;margin-top:22px}.banyak td:first-child{white-space:nowrap}.banyak td small{display:inline;margin:0 0 0 10px;font-size:10.5px;color:#666}
 table.mix tr.menu td:first-child{white-space:nowrap}table.mix tr.menu small{display:inline;margin:0 0 0 8px;font-size:10.5px;color:#666}
 .mix-pg td{padding-top:8px;padding-bottom:8px}table.mix tr.grp td{padding-top:8px;padding-bottom:4px}
 .mix-pg .mp{padding-top:4px}.mix-pg .mp h3{font-size:18px;margin-bottom:4px}.mix-pg .mp div{line-height:1.6;font-size:11px}

@@ -1,12 +1,12 @@
 {
-  "kategori": "KAMAR & RESTO",
+  "kategori": "RESTO & LAINNYA",
   "no": "INV-2612-026",
   "tanggal": "16.12.2026",
   "jatuh_tempo": "16.12.2026",
   "kepada": "Wonderful Selayar",
   "detail_tamu": [
     "Batch 1 · 38 orang",
-    "Check-in 16 Des – Check-out 18 Des 2026"
+    "23 Nov 2026 & 16 Des 2026"
   ],
   "dari": [
     "SunaRi Beach Resort Selayar",
@@ -17,69 +17,42 @@
   ],
   "items": [
     {
-      "nama": "Standard Bungalow",
-      "ket": [
-        "Batch 1 · kamar no. 8 – 21",
-        "Maks. 3 orang/unit · termasuk sarapan"
-      ],
-      "harga": 800000,
-      "kamar": 14,
-      "malam": 2,
-      "grup": "KAMAR"
-    },
-    {
-      "nama": "Kamar Crew",
-      "harga": 500000,
-      "kamar": 1,
-      "malam": 1,
-      "grup": "KAMAR"
-    },
-    {
       "nama": "Paket Ayam",
       "ket": "23 Nov",
       "harga": 50000,
-      "qty": 6,
-      "grup": "RESTO & LAINNYA"
+      "qty": 6
     },
     {
       "nama": "Nasi Goreng + Air Mineral",
       "ket": "23 Nov · Untuk guide",
       "harga": 35000,
-      "qty": 2,
-      "grup": "RESTO & LAINNYA"
+      "qty": 2
     },
     {
       "nama": "Lunch Box Batch 1",
       "ket": "16 Des",
       "harga": 30000,
-      "qty": 38,
-      "grup": "RESTO & LAINNYA"
+      "qty": 38
     },
     {
       "nama": "Perlengkapan / Peralatan Makan Siang",
       "ket": "16 Des",
       "harga": 150000,
-      "qty": 1,
-      "grup": "RESTO & LAINNYA"
+      "qty": 1
     },
     {
       "nama": "Perlengkapan / Peralatan Makan Malam",
       "ket": "16 Des",
       "harga": 150000,
-      "qty": 1,
-      "grup": "RESTO & LAINNYA"
+      "qty": 1
     },
     {
       "nama": "Api Unggun",
       "ket": "16 Des",
       "harga": 150000,
-      "qty": 1,
-      "grup": "RESTO & LAINNYA"
+      "qty": 1
     }
   ],
   "dp_persen": 0,
-  "penandatangan": "SOFYANDI",
-  "subtotal_grup": true,
-  "dibayar": 6720000,
-  "dibayar_label": "DP (SUDAH DIBAYAR)"
+  "penandatangan": "SOFYANDI"
 }
