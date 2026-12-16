@@ -208,7 +208,7 @@ def main(path):
     <div>
       <div class="pt"><div class="k">{T["kepada"] if d.get("kepada") else "DETAIL:"}</div><div class="v">{lines([*([d["kepada"]] if d.get("kepada") else []), *d["detail_tamu"]])}</div></div>
       <div class="sep"></div>
-      <div class="pt"><div class="k">{T["dari"]}</div><div class="v">{lines(T["dari_v"])}</div></div>
+      <div class="pt"><div class="k">{T["dari"]}</div><div class="v">{lines(d.get("dari", T["dari_v"]))}</div></div>
     </div>
     <div class="logobox"><img class="logo" src="assets/logo-hitam.png" alt="SunaRi Beach Resort Selayar"></div>
   </div>
