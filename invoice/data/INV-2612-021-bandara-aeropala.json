@@ -1,13 +1,13 @@
 {
-  "kategori": "KAMAR",
+  "kategori": "KAMAR & RESTO",
   "no": "INV-2612-021",
-  "tanggal": "15.12.2026",
+  "tanggal": "16.12.2026",
   "jatuh_tempo": "16.12.2026",
   "kepada": "Bandara H. Aroeppala Selayar",
   "detail_tamu": [
     "Check-in: Senin, 14 Des 2026 (14.00)",
     "Check-out: Rabu, 16 Des 2026 (12.00)",
-    "2 malam · 2 unit"
+    "2 malam · 2 unit · tambahan resto"
   ],
   "items": [
     {
@@ -15,7 +15,65 @@
       "ket": "Rp 700.000 per unit per malam",
       "harga": 700000,
       "kamar": 2,
-      "malam": 2
+      "malam": 2,
+      "grup": "KAMAR"
+    },
+    {
+      "nama": "Nasi Goreng Kampung",
+      "harga": 45000,
+      "qty": 2,
+      "grup": "RESTO · BAJOY BEACH RESTO"
+    },
+    {
+      "nama": "Ayam Lalapan",
+      "harga": 50000,
+      "qty": 3,
+      "grup": "RESTO · BAJOY BEACH RESTO",
+      "ket": "Ayam goreng & lalapan"
+    },
+    {
+      "nama": "Ayam Bakar",
+      "harga": 50000,
+      "qty": 1,
+      "grup": "RESTO · BAJOY BEACH RESTO"
+    },
+    {
+      "nama": "Kentang Goreng",
+      "harga": 25000,
+      "qty": 2,
+      "grup": "RESTO · BAJOY BEACH RESTO",
+      "ket": "French fries"
+    },
+    {
+      "nama": "Pisang Goreng",
+      "harga": 25000,
+      "qty": 3,
+      "grup": "RESTO · BAJOY BEACH RESTO"
+    },
+    {
+      "nama": "Kopi Hitam",
+      "harga": 20000,
+      "qty": 5,
+      "grup": "RESTO · BAJOY BEACH RESTO"
+    },
+    {
+      "nama": "Jus Mangga",
+      "harga": 25000,
+      "qty": 4,
+      "grup": "RESTO · BAJOY BEACH RESTO"
+    },
+    {
+      "nama": "Jus Semangka",
+      "harga": 25000,
+      "qty": 2,
+      "grup": "RESTO · BAJOY BEACH RESTO",
+      "ket": "Watermelon"
+    },
+    {
+      "nama": "Jus Jeruk",
+      "harga": 25000,
+      "qty": 1,
+      "grup": "RESTO · BAJOY BEACH RESTO"
     }
   ],
   "dp_persen": 0,
