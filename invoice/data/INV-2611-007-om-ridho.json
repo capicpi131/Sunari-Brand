@@ -1,0 +1,21 @@
+{
+  "kategori": "KAMAR",
+  "no": "INV-2611-007",
+  "tanggal": "24.11.2026",
+  "jatuh_tempo": "14.12.2026",
+  "kepada": "Om Ridho",
+  "detail_tamu": [
+    "Selayar Marine Dive",
+    "Check-in: 14 Des 2026 · Check-out: 21 Des 2026",
+    "7 malam (STDU check-out 19 Des 2026)"
+  ],
+  "items": [
+    {"nama": "Pagoda", "ket": "2 dewasa, 2 anak", "harga": 1500000, "kamar": 1, "malam": 7},
+    {"nama": "Superior", "ket": "Free upgrade · 2 dewasa", "harga": 750000, "kamar": 1, "malam": 7},
+    {"nama": "STDU", "ket": "Free upgrade · 2 dewasa · check-out 19 Des 2026", "harga": 750000, "kamar": 1, "malam": 5}
+  ],
+  "dp_persen": 0,
+  "dibayar": 5000000,
+  "dibayar_label": "DP (SUDAH DIBAYAR)",
+  "penandatangan": "SOFYANDI"
+}
