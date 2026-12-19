@@ -1,0 +1,23 @@
+{
+  "kategori": "KAMAR",
+  "no": "INV-2612-028",
+  "tanggal": "19.12.2026",
+  "jatuh_tempo": "23.12.2026",
+  "kepada": "Ibnu Khisam",
+  "detail_tamu": [
+    "Check-in: Kamis, 17 Des 2026 (14.00)",
+    "Check-out: Rabu, 23 Des 2026 (12.00)",
+    "6 malam · 1 unit"
+  ],
+  "items": [
+    {
+      "nama": "VIP Standard Bungalow",
+      "ket": "1 unit · Rp 850.000 × 6 malam",
+      "harga": 850000,
+      "kamar": 1,
+      "malam": 6
+    }
+  ],
+  "dp_persen": 0,
+  "penandatangan": "SOFYANDI"
+}
