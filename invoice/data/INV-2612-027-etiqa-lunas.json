@@ -1,0 +1,36 @@
+{
+  "jenis": "lunas",
+  "kategori": "KAMAR",
+  "no": "INV-2612-027",
+  "tanggal": "19.12.2026",
+  "detail_tamu": [
+    "Check-in: Jumat, 18 Des 2026 (14.00)",
+    "Check-out: Minggu, 20 Des 2026 (12.00)",
+    "2 malam · 2 unit · 4 orang · termasuk sarapan"
+  ],
+  "items": [
+    {
+      "nama": "Standard Bungalow 01",
+      "ket": "2 orang · termasuk sarapan",
+      "harga": 900000,
+      "kamar": 1,
+      "malam": 2
+    },
+    {
+      "nama": "Standard Bungalow 02",
+      "ket": "2 orang · termasuk sarapan",
+      "harga": 900000,
+      "kamar": 1,
+      "malam": 2
+    }
+  ],
+  "penandatangan": "SOFYANDI",
+  "kepada": "Asuransi Etiqa",
+  "pembayaran": [
+    "DP 50% Rp 1.800.000 telah diterima.",
+    "Pelunasan Rp 1.800.000 telah diterima."
+  ],
+  "catatan": [
+    "Check-in pukul 14.00, check-out pukul 12.00 (WITA)."
+  ]
+}
