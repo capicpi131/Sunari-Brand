@@ -2,20 +2,20 @@
   "kategori": "KAMAR",
   "no": "INV-2612-029",
   "tanggal": "19.12.2026",
-  "jatuh_tempo": "23.12.2026",
+  "jatuh_tempo": "22.12.2026",
   "kepada": "Achmad Yoga I",
   "detail_tamu": [
     "Check-in: Kamis, 17 Des 2026 (14.00)",
-    "Check-out: Rabu, 23 Des 2026 (12.00)",
-    "6 malam · 1 unit"
+    "Check-out: Selasa, 22 Des 2026 (12.00)",
+    "5 malam · 1 unit"
   ],
   "items": [
     {
       "nama": "VIP Superior Bungalow",
-      "ket": "1 unit · Rp 1.000.000 × 6 malam",
+      "ket": "1 unit · Rp 1.000.000 × 5 malam",
       "harga": 1000000,
       "kamar": 1,
-      "malam": 6
+      "malam": 5
     }
   ],
   "dp_persen": 0,
