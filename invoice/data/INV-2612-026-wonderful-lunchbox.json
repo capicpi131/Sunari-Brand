@@ -51,6 +51,11 @@
       "ket": "16 Des",
       "harga": 150000,
       "qty": 1
+    },
+    {
+      "nama": "Kamar Staff",
+      "harga": 500000,
+      "qty": 1
     }
   ],
   "dp_persen": 0,
