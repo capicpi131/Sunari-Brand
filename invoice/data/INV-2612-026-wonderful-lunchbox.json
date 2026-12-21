@@ -75,6 +75,24 @@
       "qty": 1
     },
     {
+      "nama": "Lunch Box",
+      "ket": "21 – 23 Des",
+      "harga": 20000,
+      "qty": 37
+    },
+    {
+      "nama": "Lunch Service",
+      "ket": "21 – 23 Des",
+      "harga": 150000,
+      "qty": 1
+    },
+    {
+      "nama": "Dinner Service",
+      "ket": "21 – 23 Des",
+      "harga": 150000,
+      "qty": 2
+    },
+    {
       "nama": "Kamar Staff",
       "harga": 500000,
       "qty": 1
