@@ -35,6 +35,22 @@
       "qty": 2
     },
     {
+      "nama": "Ayam Goreng (tanpa nasi)",
+      "harga": 25000,
+      "qty": 5
+    },
+    {
+      "nama": "Telur Dadar",
+      "harga": 10000,
+      "qty": 5
+    },
+    {
+      "nama": "Air Mineral",
+      "ket": "botol",
+      "harga": 10000,
+      "qty": 7
+    },
+    {
       "nama": "Lunch Box Batch 1",
       "ket": "16 Des",
       "harga": 30000,
