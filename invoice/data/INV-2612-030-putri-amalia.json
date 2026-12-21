@@ -1,0 +1,17 @@
+{
+  "kategori": "KAMAR",
+  "no": "INV-2612-030",
+  "tanggal": "21.12.2026",
+  "jatuh_tempo": "21.12.2026",
+  "kepada": "Putri Amalia",
+  "detail_tamu": [
+    "Check-in: Jumat, 25 Des 2026 (14.00)",
+    "Check-out: Sabtu, 26 Des 2026 (12.00)",
+    "1 malam · 1 unit · 2 orang"
+  ],
+  "items": [
+    {"nama": "Standard Bungalow", "ket": "2 orang · termasuk sarapan", "harga": 900000, "kamar": 1, "malam": 1}
+  ],
+  "dp_persen": 50,
+  "penandatangan": "SOFYANDI"
+}
