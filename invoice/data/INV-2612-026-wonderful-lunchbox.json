@@ -1,12 +1,12 @@
 {
   "kategori": "RESTO & LAINNYA",
   "no": "INV-2612-026",
-  "tanggal": "16.12.2026",
-  "jatuh_tempo": "16.12.2026",
+  "tanggal": "21.12.2026",
+  "jatuh_tempo": "21.12.2026",
   "kepada": "Wonderful Selayar",
   "detail_tamu": [
-    "Batch 1 · 38 orang",
-    "23 Nov 2026 & 16 Des 2026"
+    "21 – 23 Des 2026 (2 malam)",
+    "14 unit bungalow · 39 orang"
   ],
   "dari": [
     "SunaRi Beach Resort Selayar",
@@ -54,5 +54,6 @@
     }
   ],
   "dp_persen": 0,
-  "penandatangan": "SOFYANDI"
+  "penandatangan": "SOFYANDI",
+  "kode": "BATCH 2"
 }

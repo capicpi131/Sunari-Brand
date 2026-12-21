@@ -47,6 +47,7 @@ body{background:#fff;font-family:Montserrat,sans-serif;color:#000;-webkit-font-s
 .title{font-family:'Pinyon Script',cursive;font-size:132px;line-height:.9;color:#000;margin:34px 0 0 -16px}
 .title.sm{font-size:86px;margin-top:56px}.title.pro{font-size:54px;margin-top:74px;white-space:nowrap}
 .meta{display:grid;grid-template-columns:auto auto;column-gap:18px;row-gap:10px;margin-top:22px;white-space:nowrap}
+.meta.lima{row-gap:6px;margin-top:14px}
 .meta .k{font-family:'Playfair Display',serif;font-style:italic;font-size:11.5px;letter-spacing:.08em;color:#444;text-align:right;text-transform:uppercase}
 .meta .v{font-size:13.5px;letter-spacing:.06em;font-weight:600;color:#000;text-align:right}
 
@@ -134,7 +135,9 @@ def main(path):
         judul = "Penawaran" if quo else "Proforma Invoice" if pro else "Invoice"
         tempo = ("Berlaku Hingga", d["berlaku_hingga"]) if quo else ("Jatuh Tempo", d["jatuh_tempo"])
         info = [(T["kategori"], d["kategori"]), (f"No. {judul.split()[0]}", d["no"]), (T["tanggal"], d["tanggal"]), tempo]
+        if d.get("kode"): info.insert(2, ("Kode", d["kode"]))
     meta = "".join(f'<div class="k">{k}</div><div class="v">{v}</div>' for k, v in info)
+    meta_cls = " lima" if len(info) > 4 else ""
 
     if lunas:
         ketentuan = d.get("catatan", [])
@@ -210,7 +213,7 @@ def main(path):
     tc = f'<div class="tc"><h4>{T["tc"]}</h4><ol>{"".join(f"<li>{k.format(pct=pct)}</li>" for k in ketentuan)}</ol></div>' if ketentuan else '<div class="tc" style="border:0"></div>'
     html = f'''<!doctype html><html lang="{"en" if en else "id"}"><head><meta charset="utf-8">{FONTS}<style>{CSS}</style></head><body>
 <div class="pg{' lunas' if lunas else ''}{' rapat' if disk or len(d['items']) >= 2 else ''}{' padat' if len(d['items']) + len(disk) >= 3 else ''}{' mix-pg' if 'class="mix"' in tbl_cls else ' banyak' if len(d['items']) >= 5 else ''}"><div class="frame"><div class="in">
-  <div class="head"><div class="title{' sm' if quo else ' pro' if pro else ''}">{judul}</div><div class="meta">{meta}</div></div>
+  <div class="head"><div class="title{' sm' if quo else ' pro' if pro else ''}">{judul}</div><div class="meta{meta_cls}">{meta}</div></div>
   {f'<div class="sub">{d["subjudul"]}</div>' if d.get("subjudul") else ''}
   <div class="parties">
     <div>
