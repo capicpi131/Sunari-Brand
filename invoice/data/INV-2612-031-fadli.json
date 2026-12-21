@@ -1,0 +1,18 @@
+{
+  "kategori": "KAMAR",
+  "no": "INV-2612-031",
+  "tanggal": "21.12.2026",
+  "jatuh_tempo": "21.12.2026",
+  "kepada": "Fadli",
+  "detail_tamu": [
+    "Check-in: Kamis, 24 Des 2026 (14.00)",
+    "Check-out: Jumat, 25 Des 2026 (12.00)",
+    "1 malam · 2 unit · 4 orang"
+  ],
+  "items": [
+    {"nama": "Standard Bungalow 01", "ket": "2 orang", "harga": 900000, "kamar": 1, "malam": 1},
+    {"nama": "Standard Bungalow 02", "ket": "2 orang", "harga": 900000, "kamar": 1, "malam": 1}
+  ],
+  "dp_persen": 50,
+  "penandatangan": "SOFYANDI"
+}
