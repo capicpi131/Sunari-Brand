@@ -19,8 +19,14 @@
     {
       "nama": "Paket Ayam",
       "ket": "23 Nov",
-      "harga": 50000,
+      "harga": 55000,
       "qty": 6
+    },
+    {
+      "nama": "Paket Ayam",
+      "ket": "4 pax",
+      "harga": 55000,
+      "qty": 4
     },
     {
       "nama": "Nasi Goreng + Air Mineral",
