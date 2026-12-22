@@ -75,7 +75,7 @@ table.mix tr.grp td{padding:12px 4px 5px;font-size:10px;font-weight:700;letter-s
 table.mix tr.menu td{padding-top:3px;padding-bottom:3px;font-size:12.5px}
 .mix-pg .head{height:108px}.mix-pg .title{font-size:104px;margin-top:18px}.mix-pg .logo{max-width:200px}.mix-pg .parties{margin-top:4px}
 .mix-pg .pt{line-height:1.4;font-size:12.5px}.mix-pg th{padding-top:9px;padding-bottom:9px}.mix-pg tr.tot td{padding-top:10px;padding-bottom:10px}.mix-pg .sep{margin:8px 0}.mix-pg table{margin-top:14px}.mix-pg .ttd{margin-top:14px}.mix-pg .bottom{margin-top:6px}
-.banyak td{padding-top:8px;padding-bottom:8px}.banyak .head{height:128px}.banyak .mp div{line-height:1.6}.banyak .mp h3{margin-bottom:6px}.banyak .mp{padding-top:4px}.banyak .qr{margin-top:8px}.banyak .ttd{margin-top:26px}.banyak .title{font-size:116px;margin-top:22px}.banyak td:first-child{white-space:nowrap}.penuh td{padding-top:4px;padding-bottom:4px}.penuh .mp div{line-height:1.5}.penuh .ttd{margin-top:20px}.penuh tr.tot td{padding-top:11px;padding-bottom:11px}.sesak .head{height:108px}.sesak .title{font-size:104px;margin-top:18px}.sesak .logo{max-width:200px}.sesak td{padding-top:4px;padding-bottom:4px}.sesak .qr img{width:72px;height:72px}.sesak td small{line-height:1}.sumpek td{padding-top:2px;padding-bottom:2px;font-size:13px}.sumpek th{padding-top:8px;padding-bottom:8px}.sumpek tr.tot td{padding-top:8px;padding-bottom:8px;font-size:14px}.sumpek .pt{line-height:1.45}.sumpek .ttd{margin-top:4px}.sumpek .hormat{margin-top:4px}.sesak .ttd{margin-top:12px}.sesak .mp div{line-height:1.4}.sesak .mp h3{margin-bottom:3px}.sesak .qr{margin-top:4px}.sesak .parties{margin-top:4px}.sesak table{margin-top:14px}.sesak .sep{margin:8px 0}.banyak td small{display:inline;margin:0 0 0 10px;font-size:10.5px;color:#666}
+.banyak td{padding-top:8px;padding-bottom:8px}.banyak .head{height:128px}.banyak .mp div{line-height:1.6}.banyak .mp h3{margin-bottom:6px}.banyak .mp{padding-top:4px}.banyak .qr{margin-top:8px}.banyak .ttd{margin-top:26px}.banyak .title{font-size:116px;margin-top:22px}.banyak td:first-child{white-space:nowrap}.penuh td{padding-top:4px;padding-bottom:4px}.penuh .mp div{line-height:1.5}.penuh .ttd{margin-top:20px}.penuh tr.tot td{padding-top:11px;padding-bottom:11px}.sesak .head{height:108px}.sesak .title{font-size:104px;margin-top:18px}.sesak .logo{max-width:200px}.sesak td{padding-top:4px;padding-bottom:4px}.sesak .qr img{width:72px;height:72px}.pg:not(.mix-pg) table.mix td{padding-top:15px;padding-bottom:15px;font-size:14px}.sesak td small{line-height:1}.sumpek td{padding-top:2px;padding-bottom:2px;font-size:13px}.sumpek th{padding-top:8px;padding-bottom:8px}.sumpek tr.tot td{padding-top:8px;padding-bottom:8px;font-size:14px}.sumpek .pt{line-height:1.45}.sumpek .ttd{margin-top:4px}.sumpek .hormat{margin-top:4px}.sesak .ttd{margin-top:12px}.sesak .mp div{line-height:1.4}.sesak .mp h3{margin-bottom:3px}.sesak .qr{margin-top:4px}.sesak .parties{margin-top:4px}.sesak table{margin-top:14px}.sesak .sep{margin:8px 0}.banyak td small{display:inline;margin:0 0 0 10px;font-size:10.5px;color:#666}
 table.mix tr.menu td:first-child{white-space:nowrap}table.mix tr.menu small{display:inline;margin:0 0 0 8px;font-size:10.5px;color:#666}
 .mix-pg td{padding-top:8px;padding-bottom:8px}table.mix tr.grp td{padding-top:8px;padding-bottom:4px}
 .mix-pg .mp{padding-top:4px}.mix-pg .mp h3{font-size:18px;margin-bottom:4px}.mix-pg .mp div{line-height:1.6;font-size:11px}
@@ -200,19 +200,19 @@ def main(path):
                    f'<div class="row"><span>{T["r_paid"]}</span><span>{m(total)}</span></div>'
                    f'<div class="row b"><span>{T["r_bal"]}</span><span>{m(0)}</span></div>')
     elif pct == 0:
-        kiri = f'<div class="mp"><h3>{T["mp"]}</h3>{lines(BAYAR)}{qr}</div>'
+        kiri = f'<div class="mp"><h3>{T["mp"]}</h3>{lines(d.get("bayar", BAYAR))}{qr}</div>'
         bayar = d.get("dibayar", 0)
         ringkas = (f'<div class="row"><span>TOTAL TAGIHAN</span><span>{m(total)}</span></div>'
                    f'<div class="row"><span>{d.get("dibayar_label", "SUDAH DIBAYAR")}</span><span>{"– " if bayar else ""}{m(bayar)}</span></div>'
                    f'<div class="row b"><span>TOTAL PELUNASAN</span><span>{m(total - bayar)}</span></div>')
     else:
-        kiri = f'<div class="mp"><h3>{T["mp"]}</h3>{lines(BAYAR)}{qr}</div>'
+        kiri = f'<div class="mp"><h3>{T["mp"]}</h3>{lines(d.get("bayar", BAYAR))}{qr}</div>'
         ringkas = (f'<div class="row"><span>{"TOTAL PENAWARAN" if quo else "TOTAL TAGIHAN"}</span><span>{m(total)}</span></div>'
                    f'<div class="row"><span>DP {pct}% (TANDA JADI)</span><span>{"" if quo else "– "}{m(dp)}</span></div>'
                    f'<div class="row b"><span>SISA (SAAT CHECK-IN)</span><span>{m(total - dp)}</span></div>')
     tc = f'<div class="tc"><h4>{T["tc"]}</h4><ol>{"".join(f"<li>{k.format(pct=pct)}</li>" for k in ketentuan)}</ol></div>' if ketentuan else '<div class="tc" style="border:0"></div>'
     html = f'''<!doctype html><html lang="{"en" if en else "id"}"><head><meta charset="utf-8">{FONTS}<style>{CSS}</style></head><body>
-<div class="pg{' lunas' if lunas else ''}{' rapat' if disk or len(d['items']) >= 2 else ''}{' padat' if len(d['items']) + len(disk) >= 3 else ''}{' mix-pg' if 'class="mix"' in tbl_cls else ' banyak' + (' penuh' if len(d['items']) >= 7 else '') + (' sesak' if len(d['items']) >= 10 else '') + (' sumpek' if len(d['items']) >= 13 else '') if len(d['items']) >= 5 else ''}"><div class="frame"><div class="in">
+<div class="pg{' lunas' if lunas else ''}{' rapat' if disk or len(d['items']) >= 2 else ''}{' padat' if len(d['items']) + len(disk) >= 3 else ''}{' mix-pg' if 'class="mix"' in tbl_cls and len(d['items']) >= 6 else '' if 'class="mix"' in tbl_cls else ' banyak' + (' penuh' if len(d['items']) >= 7 else '') + (' sesak' if len(d['items']) >= 10 else '') + (' sumpek' if len(d['items']) >= 13 else '') if len(d['items']) >= 5 else ''}"><div class="frame"><div class="in">
   <div class="head"><div class="title{' sm' if quo else ' pro' if pro else ''}">{judul}</div><div class="meta{meta_cls}">{meta}</div></div>
   {f'<div class="sub">{d["subjudul"]}</div>' if d.get("subjudul") else ''}
   <div class="parties">

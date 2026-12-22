@@ -1,0 +1,19 @@
+{
+  "kategori": "KAMAR & RESTO",
+  "no": "INV-2612-032",
+  "tanggal": "22.12.2026",
+  "jatuh_tempo": "22.12.2026",
+  "kepada": "Diah",
+  "detail_tamu": [
+    "Check-in: Kamis, 31 Des 2026 (14.00)",
+    "Check-out: Jumat, 1 Jan 2027 (12.00)",
+    "1 malam · 1 unit · 3 orang"
+  ],
+  "items": [
+    {"nama": "Standard Bungalow", "harga": 900000, "kamar": 1, "malam": 1},
+    {"nama": "Extra Bed", "harga": 150000, "kamar": 1, "malam": 1},
+    {"nama": "Paket BBQ New Year's Eve", "ket": "31 Des 2026", "harga": 120000, "qty": 3}
+  ],
+  "dp_persen": 50,
+  "penandatangan": "SOFYANDI"
+}
