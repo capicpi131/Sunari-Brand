@@ -1,0 +1,29 @@
+{
+  "jenis": "lunas",
+  "kategori": "KAMAR",
+  "no": "INV-2612-033",
+  "tanggal": "22.12.2026",
+  "kepada": "Reza Nurdin",
+  "detail_tamu": [
+    "Check-in: Rabu, 23 Des 2026 (14.00)",
+    "Check-out: Jumat, 25 Des 2026 (12.00)",
+    "2 malam · 1 unit · 1 orang"
+  ],
+  "items": [
+    {
+      "nama": "Standard Bungalow",
+      "ket": "1 orang · termasuk sarapan",
+      "harga": 800000,
+      "kamar": 1,
+      "malam": 2
+    }
+  ],
+  "penandatangan": "SOFYANDI",
+  "pembayaran": [
+    "DP 50% Rp 800.000 telah diterima.",
+    "Pelunasan Rp 800.000 telah diterima."
+  ],
+  "catatan": [
+    "Check-in pukul 14.00, check-out pukul 12.00 (WITA)."
+  ]
+}
