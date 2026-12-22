@@ -1,0 +1,46 @@
+{
+  "jenis": "lunas",
+  "kategori": "KAMAR",
+  "no": "INV-2612-020",
+  "tanggal": "22.12.2026",
+  "kepada": "Sahabandar Makassar",
+  "detail_tamu": [
+    "Check-in: Senin, 21 Des 2026 (14.00)",
+    "Check-out: Rabu, 23 Des 2026 (12.00)",
+    "2 malam · 3 unit · termasuk sarapan"
+  ],
+  "items": [
+    {
+      "nama": "Superior Bungalow 01",
+      "harga": 900000,
+      "kamar": 1,
+      "malam": 2,
+      "harga_asli": 1500000,
+      "ket": "1 unit · termasuk sarapan"
+    },
+    {
+      "nama": "Superior Bungalow 02",
+      "harga": 900000,
+      "kamar": 1,
+      "malam": 2,
+      "harga_asli": 1500000,
+      "ket": "1 unit · termasuk sarapan"
+    },
+    {
+      "nama": "Superior Bungalow 03",
+      "harga": 900000,
+      "kamar": 1,
+      "malam": 2,
+      "harga_asli": 1500000,
+      "ket": "1 unit · termasuk sarapan"
+    }
+  ],
+  "penandatangan": "SOFYANDI",
+  "pembayaran": [
+    "DP 50% Rp 2.700.000 telah diterima.",
+    "Pelunasan Rp 2.700.000 telah diterima."
+  ],
+  "catatan": [
+    "Check-in pukul 14.00, check-out pukul 12.00 (WITA)."
+  ]
+}
