@@ -96,6 +96,11 @@
       "nama": "Kamar Staff Batch 1",
       "harga": 500000,
       "qty": 1
+    },
+    {
+      "nama": "Kamar Staff Batch 2",
+      "harga": 500000,
+      "qty": 1
     }
   ],
   "dp_persen": 0,
