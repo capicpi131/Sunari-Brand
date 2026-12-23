@@ -1,0 +1,18 @@
+{
+  "kategori": "KAMAR",
+  "no": "INV-2612-034",
+  "tanggal": "23.12.2026",
+  "jatuh_tempo": "23.12.2026",
+  "kepada": "Widya",
+  "detail_tamu": [
+    "Check-in: Jumat, 25 Des 2026 (14.00)",
+    "Check-out: Sabtu, 26 Des 2026 (12.00)",
+    "1 malam · 2 unit"
+  ],
+  "items": [
+    {"nama": "Standard Bungalow 01", "harga": 900000, "kamar": 1, "malam": 1},
+    {"nama": "Standard Bungalow 02", "harga": 900000, "kamar": 1, "malam": 1}
+  ],
+  "dp_persen": 50,
+  "penandatangan": "SOFYANDI"
+}
