@@ -5,11 +5,18 @@
   "jatuh_tempo": "24.12.2026",
   "kepada": "Om Acca",
   "detail_tamu": [
-    "Check-in: 31 Des 2026 & 1 Jan 2027 (14.00)",
-    "Check-out: Selasa, 5 Jan 2027 (12.00)",
-    "11 kamar"
+    "19 – 21 Des 2026 · 1 kamar",
+    "31 Des 2026 – 5 Jan 2027 · 8 kamar",
+    "1 – 5 Jan 2027 · 3 kamar"
   ],
   "items": [
+    {
+      "nama": "Kamar · Om Acca",
+      "ket": "Malam 19, 20 Des",
+      "harga": 650000,
+      "kamar": 1,
+      "malam": 2
+    },
     {
       "nama": "Kamar · Om Acca 01",
       "ket": "Malam 31 Des, 1, 2, 3, 4 Jan",
