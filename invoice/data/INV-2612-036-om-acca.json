@@ -36,6 +36,22 @@
       "ket": "31 Des 2026",
       "harga": 100000,
       "qty": 15
+    },
+    {
+      "nama": "Kentang Goreng",
+      "harga": 25000,
+      "qty": 1
+    },
+    {
+      "nama": "Jus Jeruk",
+      "harga": 25000,
+      "qty": 1
+    },
+    {
+      "nama": "Beer",
+      "ket": "botol",
+      "harga": 60000,
+      "qty": 2
     }
   ],
   "dp_persen": 0,
