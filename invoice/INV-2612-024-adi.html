@@ -29,7 +29,7 @@ th{white-space:nowrap;font-size:11px;letter-spacing:.1em;color:#000;font-weight:
 td{padding:18px 4px;font-size:13.5px;color:#000;vertical-align:top;border-bottom:1px solid #ececec}
 td small{display:block;font-size:11px;color:#444;margin-top:5px;letter-spacing:.01em;line-height:1.6;white-space:nowrap}
 .r{text-align:right;white-space:nowrap}.c{text-align:center}
-.rapat table{margin-top:22px}.rapat .ttd{margin-top:32px}.rapat .bottom{margin-top:16px}.rapat .mp{padding-top:10px}.rapat .qr{margin-top:8px}.rapat .head{height:156px}
+.rapat table{margin-top:22px}.rapat .ttd{margin-top:48px}.padat .ttd{margin-top:28px}.rapat .bottom{margin-top:16px}.rapat .mp{padding-top:10px}.rapat .qr{margin-top:8px}.rapat .head{height:156px}
 .rapat td{padding-top:13px;padding-bottom:13px}
 .padat .head{height:140px}.padat .pt{line-height:1.55}.padat .sep{margin:10px 0}.padat .mp h3{margin-bottom:6px}.padat .mp div{line-height:1.75}
 tr.disk td{padding:10px 4px}
@@ -37,8 +37,8 @@ table.mix tr.subt td{padding:6px 4px;font-size:10.5px;font-weight:700;letter-spa
 table.mix tr.grp td{padding:12px 4px 5px;font-size:10px;font-weight:700;letter-spacing:.14em;color:#555;border-bottom:1px solid #ccc}
 table.mix tr.menu td{padding-top:3px;padding-bottom:3px;font-size:12.5px}
 .mix-pg .head{height:108px}.mix-pg .title{font-size:104px;margin-top:18px}.mix-pg .logo{max-width:200px}.mix-pg .parties{margin-top:4px}
-.mix-pg .pt{line-height:1.4;font-size:12.5px}.mix-pg th{padding-top:9px;padding-bottom:9px}.mix-pg tr.tot td{padding-top:10px;padding-bottom:10px}.mix-pg .sep{margin:8px 0}.mix-pg table{margin-top:14px}.mix-pg .ttd{margin-top:14px}.mix-pg .bottom{margin-top:6px}
-.banyak td{padding-top:8px;padding-bottom:8px}.banyak .head{height:128px}.banyak .mp div{line-height:1.6}.banyak .mp h3{margin-bottom:6px}.banyak .mp{padding-top:4px}.banyak .qr{margin-top:8px}.banyak .ttd{margin-top:26px}.banyak .title{font-size:116px;margin-top:22px}.banyak td:first-child{white-space:nowrap}.banyak td small{display:inline;margin:0 0 0 10px;font-size:10.5px;color:#666}
+.mix-pg .pt{line-height:1.4;font-size:12.5px}.mix-pg th{padding-top:9px;padding-bottom:9px}.mix-pg tr.tot td{padding-top:10px;padding-bottom:10px}.mix-pg .sep{margin:8px 0}.mix-pg table{margin-top:14px}.mix-pg .ttd{margin-top:44px}.mix-pg .bottom{margin-top:6px}
+.banyak td{padding-top:8px;padding-bottom:8px}.banyak .head{height:128px}.banyak .mp div{line-height:1.6}.banyak .mp h3{margin-bottom:6px}.banyak .mp{padding-top:4px}.banyak .qr{margin-top:8px}.banyak .ttd{margin-top:26px}.banyak .title{font-size:116px;margin-top:22px}.banyak td:first-child{white-space:nowrap}.penuh td{padding-top:4px;padding-bottom:4px}.penuh .mp div{line-height:1.5}.penuh .ttd{margin-top:20px}.penuh tr.tot td{padding-top:11px;padding-bottom:11px}.sesak .head{height:108px}.sesak .title{font-size:104px;margin-top:18px}.sesak .logo{max-width:200px}.sesak td{padding-top:4px;padding-bottom:4px}.sesak .qr img{width:72px;height:72px}.pg:not(.mix-pg) table.mix td{padding-top:15px;padding-bottom:15px;font-size:14px}.pg.padat:not(.mix-pg) table.mix td{padding-top:8px;padding-bottom:8px}.sesak td small{line-height:1}.sumpek td{padding-top:2px;padding-bottom:2px;font-size:13px}.sumpek th{padding-top:8px;padding-bottom:8px}.sumpek tr.tot td{padding-top:8px;padding-bottom:8px;font-size:14px}.sumpek .pt{line-height:1.45}.sesak.sumpek .ttd{margin-top:30px}.sumpek .hormat{margin-top:8px}.sesak .ttd{margin-top:12px}.sesak .mp div{line-height:1.4}.sesak .mp h3{margin-bottom:3px}.sesak .qr{margin-top:4px}.sesak .parties{margin-top:4px}.sesak table{margin-top:14px}.sesak .sep{margin:8px 0}.banyak td small{display:inline;margin:0 0 0 10px;font-size:10.5px;color:#666}
 table.mix tr.menu td:first-child{white-space:nowrap}table.mix tr.menu small{display:inline;margin:0 0 0 8px;font-size:10.5px;color:#666}
 .mix-pg td{padding-top:8px;padding-bottom:8px}table.mix tr.grp td{padding-top:8px;padding-bottom:4px}
 .mix-pg .mp{padding-top:4px}.mix-pg .mp h3{font-size:18px;margin-bottom:4px}.mix-pg .mp div{line-height:1.6;font-size:11px}
@@ -64,7 +64,7 @@ tr.tot td.r{font-size:15px;letter-spacing:.01em}
 .row.b{border-top:1px solid #222;margin-top:6px;padding-top:11px;color:#111;font-weight:700}
 .row.b span:last-child{font-size:15px}
 .hormat{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:16px;text-align:center;margin-top:16px}
-.ttd{margin-top:44px;border-top:1px solid #222;padding-top:12px;text-align:center}
+.ttd{margin-top:50px;position:relative;padding-top:10px;text-align:center}.ttd::before{content:"";position:absolute;top:0;left:17%;right:17%;border-top:1px solid #222}
 .ttd b{display:block;font-size:13px;letter-spacing:.14em;color:#000}
 .ttd span{display:block;font-size:10px;letter-spacing:.1em;color:#555;margin-top:7px}
 
