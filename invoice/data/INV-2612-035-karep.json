@@ -10,10 +10,33 @@
     "1 malam · 3 kamar · termasuk sarapan"
   ],
   "items": [
-    {"nama": "Kamar Lumting", "ket": "termasuk sarapan", "harga": 750000, "kamar": 1, "malam": 1},
-    {"nama": "Kamar TR 1", "ket": "termasuk sarapan", "harga": 750000, "kamar": 1, "malam": 1},
-    {"nama": "Kamar TR 2", "ket": "termasuk sarapan", "harga": 750000, "kamar": 1, "malam": 1}
+    {
+      "nama": "Kamar Lumting",
+      "ket": "termasuk sarapan",
+      "harga": 750000,
+      "kamar": 1,
+      "malam": 1
+    },
+    {
+      "nama": "Kamar TR 1",
+      "ket": "termasuk sarapan",
+      "harga": 750000,
+      "kamar": 1,
+      "malam": 1
+    },
+    {
+      "nama": "Kamar TR 2",
+      "ket": "termasuk sarapan",
+      "harga": 750000,
+      "kamar": 1,
+      "malam": 1
+    }
   ],
-  "dp_persen": 50,
-  "penandatangan": "SOFYANDI"
+  "dp_persen": 0,
+  "penandatangan": "SOFYANDI",
+  "ketentuan": [
+    "Tagihan dilunasi penuh saat check-in.",
+    "Pembayaran tidak dapat dikembalikan (non-refundable), tetapi dapat dijadwalkan ulang (reschedule).",
+    "Pembayaran dapat melalui transfer atau tunai di resepsionis."
+  ]
 }

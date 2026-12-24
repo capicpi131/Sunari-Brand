@@ -150,6 +150,7 @@ def main(path):
                      "Mohon kirim bukti transfer melalui WhatsApp untuk konfirmasi."]
     else:
         ketentuan = KETENTUAN
+    ketentuan = d.get("ketentuan", ketentuan)
 
     ket = lambda i: "<br>".join(i["ket"]) if isinstance(i.get("ket"), list) else i.get("ket", "")
     lines = lambda xs: "".join(f"<div>{x}</div>" for x in xs)
