@@ -1,0 +1,19 @@
+{
+  "kategori": "KAMAR",
+  "no": "INV-2612-035",
+  "tanggal": "24.12.2026",
+  "jatuh_tempo": "24.12.2026",
+  "kepada": "Karep",
+  "detail_tamu": [
+    "Check-in: Kamis, 24 Des 2026 (14.00)",
+    "Check-out: Jumat, 25 Des 2026 (12.00)",
+    "1 malam · 3 kamar · termasuk sarapan"
+  ],
+  "items": [
+    {"nama": "Kamar Lumting", "ket": "termasuk sarapan", "harga": 900000, "kamar": 1, "malam": 1},
+    {"nama": "Kamar TR 1", "ket": "termasuk sarapan", "harga": 900000, "kamar": 1, "malam": 1},
+    {"nama": "Kamar TR 2", "ket": "termasuk sarapan", "harga": 900000, "kamar": 1, "malam": 1}
+  ],
+  "dp_persen": 50,
+  "penandatangan": "SOFYANDI"
+}
