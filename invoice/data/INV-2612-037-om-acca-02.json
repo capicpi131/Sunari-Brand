@@ -1,0 +1,24 @@
+{
+  "kategori": "KAMAR",
+  "no": "INV-2612-037",
+  "kode": "OM ACCA 02",
+  "tanggal": "24.12.2026",
+  "jatuh_tempo": "24.12.2026",
+  "kepada": "Om Acca",
+  "detail_tamu": [
+    "Check-in: Jumat, 1 Jan 2027 (14.00)",
+    "Check-out: Selasa, 5 Jan 2027 (12.00)",
+    "4 malam · 3 kamar"
+  ],
+  "items": [
+    {
+      "nama": "Kamar",
+      "ket": "Malam tanggal 1, 2, 3, 4 Jan",
+      "harga": 650000,
+      "kamar": 3,
+      "malam": 4
+    }
+  ],
+  "dp_persen": 50,
+  "penandatangan": "SOFYANDI"
+}
