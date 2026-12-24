@@ -1,5 +1,5 @@
 {
-  "kategori": "KAMAR",
+  "kategori": "KAMAR & RESTO",
   "no": "INV-2612-036",
   "tanggal": "24.12.2026",
   "jatuh_tempo": "24.12.2026",
@@ -30,6 +30,12 @@
       "harga": 650000,
       "kamar": 3,
       "malam": 4
+    },
+    {
+      "nama": "Paket New Year's Eve",
+      "ket": "31 Des 2026",
+      "harga": 100000,
+      "qty": 15
     }
   ],
   "dp_persen": 0,
